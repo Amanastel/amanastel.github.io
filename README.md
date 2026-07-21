@@ -1,83 +1,35 @@
- # Aman  Portfolio
+# Aman Kumar — Portfolio
 
-<a href="https://github.com/Amanastel/amanastel.github.io/" target="_blank">**Visit Now** 🌐🖇️</a>
+Personal portfolio of **Aman Kumar**, AI Software Engineer — building production-grade AI platforms, multi-agent systems, enterprise RAG, and real-time Voice AI.
 
+**Live site:** [amanastel.github.io](https://amanastel.github.io)
 
+## Highlights ✨
 
-### <h1 align="center">Website Preview 💻</h1>
-#### Home Section
-<img src="assets/screenshort/main.png" width="900">
+- Futuristic AI / holographic theme with animated aurora background
+- Interactive neural-network particle canvas in the hero
+- Projects presented as live terminal windows that "execute" on scroll and type commands on hover
+- 3D tilt with layered depth, rotating holographic card borders, scan-line sweeps
+- Typing effect, animated counters, tech marquee, scroll-driven timeline
+- Zero dependencies — hand-written HTML, CSS, and vanilla JavaScript
+- Fully responsive, honors `prefers-reduced-motion`
 
+## Stack 🛠️
 
-#### About Section
-<img src="assets/screenshort/aboutme.png" width="900">
+Plain HTML5 + CSS3 + vanilla JS, deployed with GitHub Pages. No build step — push to `master` and it's live.
 
+## Structure 📁
 
-#### Projects Section
-<img src="assets/screenshort/project.png" width="900">
-  
-  #### Contact Section
-<img src="assets/screenshort/contact.png" width="900">
-
-#### Skills Section
-<img src="assets/screenshort/skills.png" width="900">
-
-
-:star: Star me on GitHub — it helps!
-
-## Features 📋
-⚡️ Fully Responsive\
-⚡️ Valid HTML5 & CSS3\
-⚡️ User can Download Resume\
-⚡️ Typing animation using `Typed.js`\
-⚡️ Easy to modify\
-⚡️ User can connect in different platforms
-
-
-## Installation & Deployment 📦
-- Clone the repository and modify the content of <b>index.html</b> 
-- Add or remove images from `assets/img/` directory as per your requirement.
-- Update the info of `projects` folder according to your need
-- Use [Github Pages](https://create-react-app.dev/docs/deployment/#github-pages) to create your own website.
-- To deploy your website, first you need to create github repository with name `<your-github-username>.github.io` and push the generated code to the `master` branch.
-
-## Sections 📚
-✔️ About\
-✔️ Projects \
-✔️ Skills \
-✔️ Resume\
-✔️ Contact Info
-
-
-
-
-<br>
-
-
-
-## Contributing 💡
-#### Step 1️⃣    -> Clone this repo to your local machine 🖥️.
-
-#### Step 2️⃣    -> **Build your code** ⚒️
-
-#### Step 3️⃣    -> 🔃 Create a new pull request.
-
-
-
-<a href="https://github.com/Amanastel/amanastel.github.io/" target="_blank">**Visit Now** 🚀</a>
+```
+index.html              # single-page site
+assets/css/portfolio.css
+assets/js/portfolio.js
+assets/img/profile.jpg  # profile photo
+assets/pdf/             # resume
+```
 
 ## 📬 Contact
 
-If you want to contact me, you can reach me through below handles.
-
- <p align="left">
-  <a href="https://www.linkedin.com/in/amanastel/" target="_blank"><img align="center" src="https://skillicons.dev/icons?i=linkedin" width="40px" alt="linkedin" /></a>&emsp;
-  <a title="amankumar.ak0012@gmail.com" href="mailto:amankumar.ak0012@gmail.com" target="_blank"><img align="center"  src="https://cdn-icons-png.flaticon.com/128/888/888853.png"  width="40px"   alt="mail-me" /></a>&emsp;
-  <a href="https://wa.me/+917007219431" target="blank"><img align="center" src="https://media2.giphy.com/media/Q8I2fYA773h5wmQQcR/giphy.gif" width="40px"  alt="whatsapp-me" /></a>&emsp;	
- </p>
-
-<br>
-
-<div align="center">
-  <strong>💓Happy Coding😄💻</strong>
-</div>
+- **Email:** [amankumar.ak0012@gmail.com](mailto:amankumar.ak0012@gmail.com)
+- **LinkedIn:** [linkedin.com/in/amanastel](https://www.linkedin.com/in/amanastel/)
+- **GitHub:** [github.com/Amanastel](https://github.com/Amanastel)
