@@ -14,13 +14,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/portfolio.css" />
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=8" />
 </head>
 <body>
 
   <!-- ======= Scroll progress & cursor glow ======= -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
 
   <!-- ======= Background decoration ======= -->
   <div class="bg-grid" aria-hidden="true"></div>
@@ -52,48 +53,50 @@
     <!-- ======= Hero ======= -->
     <section class="hero section" id="home">
       <canvas class="hero__canvas" id="neural-canvas" aria-hidden="true"></canvas>
-      <div class="container hero__container">
-        <div class="hero__content">
-          <p class="hero__eyebrow mono">&gt; system online — hello, I'm</p>
-          <h1 class="hero__title"><span class="gradient-text">Aman Kumar</span><span class="accent">.</span></h1>
-          <h2 class="hero__subtitle">I build <span class="hero__typed mono" id="typed"></span><span class="hero__cursor mono">|</span></h2>
-          <p class="hero__description">
-            AI Software Engineer with <strong>3+ years</strong> of experience shipping production-grade AI platforms,
-            multi-agent systems, enterprise RAG, and real-time Voice AI — for Fortune&nbsp;500 enterprises and
-            0-to-1 startups alike.
-          </p>
-          <div class="hero__actions">
-            <a href="#projects" class="btn btn--primary">View my work</a>
-            <a href="#contact" class="btn btn--ghost">Get in touch</a>
+      <div class="hero__spotlight" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <p class="hero__eyebrow mono">Available for AI engineering work</p>
+
+        <div class="hero__portrait">
+          <div class="hero__portrait-tilt" data-tilt data-tilt-max="16">
+            <div class="hero__portrait-halo" aria-hidden="true"></div>
+            <div class="hero__portrait-ring" aria-hidden="true"></div>
+            <div class="hero__portrait-disc">
+              <img src="assets/img/profile.jpg" alt="Portrait of Aman Kumar" class="hero__portrait-img" />
+            </div>
+            <span class="hero__chip hero__chip--1 mono"><span class="hero__chip-dot"></span>LangGraph</span>
+            <span class="hero__chip hero__chip--2 mono"><span class="hero__chip-dot"></span>Voice AI</span>
+            <span class="hero__chip hero__chip--3 mono"><span class="hero__chip-dot"></span>RAG</span>
           </div>
-          <ul class="hero__socials">
-            <li>
-              <a href="https://github.com/Amanastel" target="_blank" rel="noopener" aria-label="GitHub">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5 18.3 5.3 18.3 5.3c.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.linkedin.com/in/amanastel/" target="_blank" rel="noopener" aria-label="LinkedIn">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zm1.8 13.1H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.5c0 1 .8 1.8 1.8 1.8h20.4c1 0 1.8-.8 1.8-1.8V1.7c0-1-.8-1.7-1.8-1.7z"/></svg>
-              </a>
-            </li>
-            <li>
-              <a href="mailto:amankumar.ak0012@gmail.com" aria-label="Email">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-              </a>
-            </li>
-          </ul>
         </div>
 
-        <div class="hero__visual">
-          <div class="hero__img-wrap" data-tilt data-tilt-max="10">
-            <img src="assets/img/profile.jpg" alt="Portrait of Aman Kumar" class="hero__img" />
-            <div class="hero__img-ring" aria-hidden="true"></div>
-          </div>
-          <div class="hero__orbit" aria-hidden="true"><span></span><span></span></div>
-          <div class="hero__badge hero__badge--one mono">LangGraph · MCP</div>
-          <div class="hero__badge hero__badge--two mono">RAG · Voice AI</div>
+        <h1 class="hero__title"><span class="gradient-text">Aman Kumar</span></h1>
+        <h2 class="hero__subtitle">I build <span class="hero__typed mono" id="typed"></span><span class="hero__cursor mono">|</span></h2>
+        <p class="hero__description">
+          Production-grade AI platforms, multi-agent systems, enterprise RAG, and real-time Voice AI —
+          for Fortune&nbsp;500 enterprises and 0-to-1 startups.
+        </p>
+        <div class="hero__actions">
+          <a href="#projects" class="btn btn--primary">View my work</a>
+          <a href="#contact" class="btn btn--ghost">Get in touch</a>
         </div>
+        <ul class="hero__socials">
+          <li>
+            <a href="https://github.com/Amanastel" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5 18.3 5.3 18.3 5.3c.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/amanastel/" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zm1.8 13.1H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.5c0 1 .8 1.8 1.8 1.8h20.4c1 0 1.8-.8 1.8-1.8V1.7c0-1-.8-1.7-1.8-1.7z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:amankumar.ak0012@gmail.com" aria-label="Email">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            </a>
+          </li>
+        </ul>
       </div>
 
       <div class="hero__stats container">
@@ -154,7 +157,7 @@
               <li>Led a cross-functional AI + backend + frontend team</li>
             </ul>
           </div>
-          <aside class="about__card reveal">
+          <aside class="about__card reveal" data-tilt data-tilt-max="6">
             <h3 class="about__card-title mono">// currently</h3>
             <p><strong>Software Engineer @ R Systems</strong><br />building AI platforms for a Fortune 500 enterprise</p>
             <h3 class="about__card-title mono">// focus</h3>
@@ -259,41 +262,61 @@
         <div class="skills__grid">
           <div class="skill-card reveal" data-tilt>
             <div class="skill-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a4 4 0 0 1 4 4c0 .7-.2 1.4-.5 2H17a3 3 0 0 1 3 3c0 .8-.3 1.5-.8 2 .5.5.8 1.2.8 2a3 3 0 0 1-3 3h-1.5c.3.6.5 1.3.5 2a4 4 0 0 1-8 0c0-.7.2-1.4.5-2H7a3 3 0 0 1-3-3c0-.8.3-1.5.8-2-.5-.5-.8-1.2-.8-2a3 3 0 0 1 3-3h1.5A4.4 4.4 0 0 1 8 6a4 4 0 0 1 4-4Z"/><path d="M12 8v8M9 11l3-3 3 3"/></svg>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2a4 4 0 0 1 4 4c0 .7-.2 1.4-.5 2H17a3 3 0 0 1 3 3c0 .8-.3 1.5-.8 2 .5.5.8 1.2.8 2a3 3 0 0 1-3 3h-1.5c.3.6.5 1.3.5 2a4 4 0 0 1-8 0c0-.7.2-1.4.5-2H7a3 3 0 0 1-3-3c0-.8.3-1.5.8-2-.5-.5-.8-1.2-.8-2a3 3 0 0 1 3-3h1.5A4.4 4.4 0 0 1 8 6a4 4 0 0 1 4-4Z"/><path d="M12 8v8M9 11l3-3 3 3"/></svg>
             </div>
             <h3>AI &amp; LLM Engineering</h3>
             <div class="skill-card__tags mono">
-              <span>Agentic AI</span><span>Multi-Agent Systems</span><span>LangChain</span><span>LangGraph</span><span>MCP</span><span>RAG</span><span>Vector DBs</span><span>Claude Code</span><span>AWS Bedrock</span><span>Azure AI</span><span>Hugging Face</span><span>n8n</span>
+              <span>Agentic AI</span><span>Multi-Agent Systems</span><span>Enterprise RAG</span><span>Prompt Engineering</span><span>LLM Routing</span><span>Vector DBs</span><span>Embeddings</span><span>Fine-tuning</span><span>OpenAI</span><span>Anthropic Claude</span><span>GPT</span><span>Mistral</span><span>Llama</span><span>AWS Bedrock</span><span>Azure AI</span><span>Hugging Face</span>
             </div>
           </div>
 
           <div class="skill-card reveal" data-tilt>
             <div class="skill-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M6.9 7.4 10.6 15.9M17.1 7.4 13.4 15.9M7.2 6h9.6"/></svg>
             </div>
-            <h3>Languages &amp; Frameworks</h3>
+            <h3>Agent Frameworks &amp; Dev Tools</h3>
             <div class="skill-card__tags mono">
-              <span>Python</span><span>Java</span><span>JavaScript</span><span>SQL</span><span>FastAPI</span><span>Spring Boot</span><span>Flask</span><span>Django</span><span>Node.js</span><span>React</span><span>Next.js</span>
+              <span>LangChain</span><span>LangGraph</span><span>MCP</span><span>LangSmith</span><span>n8n</span><span>Claude Code</span><span>Cursor</span><span>VS Code</span><span>IntelliJ IDEA</span><span>Azure DevOps</span><span>GitHub</span>
             </div>
           </div>
 
           <div class="skill-card reveal" data-tilt>
             <div class="skill-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.5 19a4.5 4.5 0 1 0-.4-9A6 6 0 0 0 5.3 8.5 4.5 4.5 0 0 0 6.5 19h11Z"/></svg>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
+            </div>
+            <h3>Languages &amp; Backend</h3>
+            <div class="skill-card__tags mono">
+              <span>Python</span><span>Java</span><span>JavaScript</span><span>SQL</span><span>FastAPI</span><span>Spring Boot</span><span>Flask</span><span>Django</span><span>Node.js</span><span>React</span><span>Next.js</span><span>REST APIs</span><span>Microservices</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal" data-tilt>
+            <div class="skill-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17.5 19a4.5 4.5 0 1 0-.4-9A6 6 0 0 0 5.3 8.5 4.5 4.5 0 0 0 6.5 19h11Z"/></svg>
             </div>
             <h3>Cloud &amp; DevOps</h3>
             <div class="skill-card__tags mono">
-              <span>AWS</span><span>Azure</span><span>GCP</span><span>Docker</span><span>Terraform</span><span>Terragrunt</span><span>Nginx</span><span>Azure DevOps</span><span>CI/CD</span><span>Microservices</span>
+              <span>AWS</span><span>Azure</span><span>GCP</span><span>Docker</span><span>Terraform</span><span>Terragrunt</span><span>Nginx</span><span>CI/CD</span><span>GitHub Actions</span><span>Linux</span><span>Serverless</span>
             </div>
           </div>
 
           <div class="skill-card reveal" data-tilt>
             <div class="skill-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>
             </div>
-            <h3>Data &amp; Realtime</h3>
+            <h3>Data &amp; Realtime Voice</h3>
             <div class="skill-card__tags mono">
-              <span>PostgreSQL</span><span>MongoDB</span><span>MySQL</span><span>Redis</span><span>ChromaDB</span><span>LiveKit</span><span>WebRTC</span><span>ElevenLabs</span><span>Azure Service Bus</span>
+              <span>PostgreSQL</span><span>MongoDB</span><span>MySQL</span><span>Redis</span><span>ChromaDB</span><span>LiveKit</span><span>WebRTC</span><span>OpenAI Realtime</span><span>ElevenLabs</span><span>Azure Service Bus</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal" data-tilt>
+            <div class="skill-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+            </div>
+            <h3>Integrations &amp; Observability</h3>
+            <div class="skill-card__tags mono">
+              <span>Slack</span><span>Jira</span><span>ClickUp</span><span>Linear</span><span>Gmail</span><span>Google Calendar</span><span>Zoom</span><span>MS Teams</span><span>HubSpot</span><span>Salesforce</span><span>Google Maps</span><span>Datadog</span>
             </div>
           </div>
         </div>
@@ -471,6 +494,7 @@
     <p class="mono">Designed &amp; built by Aman Kumar · © <span id="year"></span></p>
   </footer>
 
-  <script src="assets/js/portfolio.js"></script>
+  <script src="assets/js/portfolio.js?v=8"></script>
+  <script type="module" src="assets/js/hero3d.js?v=8"></script>
 </body>
 </html>

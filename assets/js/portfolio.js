@@ -141,102 +141,10 @@ sections.forEach((section) => sectionObserver.observe(section));
 // ---------- footer year ----------
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// ---------- neural network canvas (hero background) ----------
-const canvas = document.getElementById("neural-canvas");
-
-if (canvas && !reduceMotion) {
-  const ctx = canvas.getContext("2d");
-  const mouse = { x: null, y: null };
-  let nodes = [];
-  let width = 0;
-  let height = 0;
-  let dpr = 1;
-
-  const resize = () => {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = canvas.offsetWidth;
-    height = canvas.offsetHeight;
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const count = Math.min(90, Math.floor((width * height) / 16000));
-    nodes = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      r: 1 + Math.random() * 1.6,
-    }));
-  };
-
-  const LINK_DIST = 130;
-  const MOUSE_DIST = 180;
-
-  const draw = () => {
-    ctx.clearRect(0, 0, width, height);
-
-    for (const n of nodes) {
-      n.x += n.vx;
-      n.y += n.vy;
-      if (n.x < 0 || n.x > width) n.vx *= -1;
-      if (n.y < 0 || n.y > height) n.vy *= -1;
-    }
-
-    for (let i = 0; i < nodes.length; i++) {
-      for (let j = i + 1; j < nodes.length; j++) {
-        const a = nodes[i];
-        const b = nodes[j];
-        const dist = Math.hypot(a.x - b.x, a.y - b.y);
-        if (dist < LINK_DIST) {
-          ctx.strokeStyle = `rgba(168, 85, 247, ${0.16 * (1 - dist / LINK_DIST)})`;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.stroke();
-        }
-      }
-    }
-
-    for (const n of nodes) {
-      let glow = 0.35;
-      if (mouse.x !== null) {
-        const dm = Math.hypot(n.x - mouse.x, n.y - mouse.y);
-        if (dm < MOUSE_DIST) {
-          glow = 0.35 + 0.55 * (1 - dm / MOUSE_DIST);
-          ctx.strokeStyle = `rgba(52, 211, 153, ${0.3 * (1 - dm / MOUSE_DIST)})`;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(n.x, n.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.stroke();
-        }
-      }
-      ctx.fillStyle = `rgba(34, 211, 238, ${glow})`;
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    requestAnimationFrame(draw);
-  };
-
-  const hero = canvas.parentElement;
-  hero.addEventListener("mousemove", (e) => {
-    const rect = canvas.getBoundingClientRect();
-    mouse.x = e.clientX - rect.left;
-    mouse.y = e.clientY - rect.top;
-  });
-  hero.addEventListener("mouseleave", () => {
-    mouse.x = null;
-    mouse.y = null;
-  });
-
-  window.addEventListener("resize", resize, { passive: true });
-  resize();
-  requestAnimationFrame(draw);
-}
+// ---------- hero neural constellation ----------
+// The 3D WebGL version lives in assets/js/hero3d.js (loaded as a module).
+// It renders into #neural-canvas; if WebGL or the module is unavailable,
+// the canvas stays transparent and the CSS aurora background shows through.
 
 // ---------- 3D tilt on cards & hero image ----------
 const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -244,7 +152,7 @@ const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches
 if (canHover && !reduceMotion) {
   document.querySelectorAll("[data-tilt]").forEach((el) => {
     const maxTilt = parseFloat(el.dataset.tiltMax) || 7;
-    const lift = el.classList.contains("hero__img-wrap") ? 0 : -6;
+    const lift = el.classList.contains("hero__portrait-tilt") ? 0 : -6;
     let raf = null;
 
     const applyTilt = (e) => {
@@ -288,8 +196,7 @@ if (canHover && !reduceMotion) {
 
 // ---------- scroll-driven effects (progress bar, hero parallax, timeline draw) ----------
 const progressBar = document.getElementById("scroll-progress");
-const heroContent = document.querySelector(".hero__content");
-const heroVisual = document.querySelector(".hero__visual");
+const heroInner = document.querySelector(".hero__inner");
 const timeline = document.querySelector(".timeline");
 let scrollRaf = null;
 
@@ -304,16 +211,14 @@ const onScroll = () => {
       progressBar.style.transform = `scaleX(${docHeight > 0 ? y / docHeight : 0})`;
     }
 
-    if (!reduceMotion && y < window.innerHeight) {
-      // hero drifts up & fades slightly as you scroll past it
-      if (heroContent) {
-        heroContent.style.transform = `translateY(${y * 0.18}px)`;
-        heroContent.style.opacity = Math.max(1 - y / 700, 0);
-      }
-      if (heroVisual) {
-        heroVisual.style.transform = `translateY(${y * 0.1}px)`;
-        heroVisual.style.opacity = Math.max(1 - y / 800, 0);
-      }
+    if (!reduceMotion && heroInner && y < window.innerHeight) {
+      // AirPods-style: the hero zooms in, lifts, blurs & fades as you scroll away
+      const p = Math.min(y / window.innerHeight, 1);
+      const eased = p * p; // accelerate the zoom toward the end
+      heroInner.style.transform =
+        `translateY(${(y * -0.05).toFixed(1)}px) scale(${(1 + eased * 0.22).toFixed(3)})`;
+      heroInner.style.opacity = Math.max(1 - p * 1.35, 0);
+      heroInner.style.filter = `blur(${(eased * 8).toFixed(1)}px)`;
     }
 
     if (timeline) {
@@ -327,18 +232,33 @@ const onScroll = () => {
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-// ---------- cursor glow follower ----------
+// ---------- cursor glow follower + precise dot ----------
 const cursorGlow = document.getElementById("cursor-glow");
+const cursorDot = document.getElementById("cursor-dot");
 if (cursorGlow && canHover && !reduceMotion) {
   let glowX = 0, glowY = 0, curX = 0, curY = 0;
+  let dotX = 0, dotY = 0, dotCurX = 0, dotCurY = 0;
   let glowRaf = null;
 
   const renderGlow = () => {
+    // big soft glow lags well behind for an ambient trail
     curX += (glowX - curX) * 0.12;
     curY += (glowY - curY) * 0.12;
     cursorGlow.style.left = `${curX}px`;
     cursorGlow.style.top = `${curY}px`;
-    if (Math.abs(glowX - curX) > 0.5 || Math.abs(glowY - curY) > 0.5) {
+
+    // precise dot follows quickly, with just a hint of elastic lag
+    dotCurX += (dotX - dotCurX) * 0.35;
+    dotCurY += (dotY - dotCurY) * 0.35;
+    if (cursorDot) {
+      cursorDot.style.left = `${dotCurX}px`;
+      cursorDot.style.top = `${dotCurY}px`;
+    }
+
+    if (
+      Math.abs(glowX - curX) > 0.5 || Math.abs(glowY - curY) > 0.5 ||
+      Math.abs(dotX - dotCurX) > 0.5 || Math.abs(dotY - dotCurY) > 0.5
+    ) {
       glowRaf = requestAnimationFrame(renderGlow);
     } else {
       glowRaf = null;
@@ -348,12 +268,21 @@ if (cursorGlow && canHover && !reduceMotion) {
   window.addEventListener("mousemove", (e) => {
     glowX = e.clientX;
     glowY = e.clientY;
+    dotX = e.clientX;
+    dotY = e.clientY;
     document.body.classList.add("cursor-active");
     if (!glowRaf) glowRaf = requestAnimationFrame(renderGlow);
   }, { passive: true });
 
   document.documentElement.addEventListener("mouseleave", () => {
     document.body.classList.remove("cursor-active");
+  });
+
+  // grow the dot into a ring over interactive targets
+  const interactive = "a, button, [data-tilt], .btn, .marquee, .timeline__tags span, .skill-card__tags span";
+  document.querySelectorAll(interactive).forEach((el) => {
+    el.addEventListener("mouseenter", () => document.body.classList.add("cursor-hovering"));
+    el.addEventListener("mouseleave", () => document.body.classList.remove("cursor-hovering"));
   });
 }
 
@@ -399,14 +328,15 @@ if (canHover && !reduceMotion) {
   });
 }
 
-// ---------- magnetic buttons ----------
+// ---------- magnetic buttons (springy pull + lift) ----------
 if (canHover && !reduceMotion) {
   document.querySelectorAll(".btn").forEach((btn) => {
     btn.addEventListener("mousemove", (e) => {
       const rect = btn.getBoundingClientRect();
       const dx = e.clientX - (rect.left + rect.width / 2);
       const dy = e.clientY - (rect.top + rect.height / 2);
-      btn.style.transform = `translate(${dx * 0.15}px, ${dy * 0.25}px)`;
+      btn.style.transform =
+        `translate(${(dx * 0.25).toFixed(1)}px, ${(dy * 0.4).toFixed(1)}px) scale(1.06)`;
     });
     btn.addEventListener("mouseleave", () => {
       btn.style.transform = "";
