@@ -4,28 +4,29 @@ Personal portfolio of **Aman Kumar**, AI/ML Engineer — LLM evaluation and benc
 
 **Live site:** [amanastel.github.io](https://amanastel.github.io)
 
-## Highlights ✨
+## Design
 
-- Futuristic AI / holographic theme with animated aurora background
-- Interactive neural-network particle canvas in the hero
-- Projects presented as live terminal windows that "execute" on scroll and type commands on hover
-- 3D tilt with layered depth, rotating holographic card borders, scan-line sweeps
-- Typing effect, animated counters, tech marquee, scroll-driven timeline
-- Zero dependencies — hand-written HTML, CSS, and vanilla JavaScript
-- Fully responsive, honors `prefers-reduced-motion`
+- An evaluation-report look: deep ink background, bone-coloured type, one amber accent
+- The hero is a simulated Pass@5 evaluation run that resolves on load and can be re-run
+- Custom SVG diagrams for each project that draw in as they scroll into view
+- The experience timeline fills as you read
+- Self-hosted variable fonts (Bricolage Grotesque, Instrument Sans, JetBrains Mono), no third-party requests
+- Zero dependencies: hand-written HTML, CSS, and vanilla JavaScript
+- Fully responsive, keyboard accessible, and honors `prefers-reduced-motion`
 
-## Stack 🛠️
+## Stack
 
-Plain HTML5 + CSS3 + vanilla JS, deployed with GitHub Pages. No build step — push to `master` and it's live.
+Plain HTML5, CSS3, and vanilla JS, deployed with GitHub Pages. No build step: push to `master` and it's live.
 
-## Structure 📁
+## Structure
 
 ```
-index.html              # single-page site
+index.html                # single-page site
 assets/css/portfolio.css
 assets/js/portfolio.js
-assets/img/profile.jpg  # profile photo
-assets/pdf/             # resume
+assets/fonts/             # self-hosted fonts (SIL Open Font License)
+assets/img/profile.jpg    # profile photo
+assets/pdf/               # resume
 ```
 
 ## 📬 Contact
