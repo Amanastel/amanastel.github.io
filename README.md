@@ -6,28 +6,45 @@ Personal portfolio of **Aman Kumar**, AI/ML Engineer — LLM evaluation and benc
 
 ## Design
 
-- An evaluation-report look: deep ink background, bone-coloured type, one amber accent
-- The hero is a simulated Pass@5 evaluation run that resolves on load and can be re-run
-- Custom SVG diagrams for each project that draw in as they scroll into view
-- The experience timeline fills as you read
-- Self-hosted variable fonts (Bricolage Grotesque, Instrument Sans, JetBrains Mono), no third-party requests
-- Zero dependencies: hand-written HTML, CSS, and vanilla JavaScript
-- Fully responsive, keyboard accessible, and honors `prefers-reduced-motion`
+- One scroll-driven WebGL scene (Three.js): a single particle system that morphs between an agent graph, a neural network, a Pass@5 matrix, a data-flow helix, and an embedding space as you move through the page
+- GSAP ScrollTrigger choreography: word-by-word headline reveals, cards that tilt in, a portrait wipe, a timeline that fills as you read, and a pinned horizontal project track on wide screens
+- Lenis smooth scrolling on desktop
+- An interactive demo for every project: run the benchmark pipeline, follow a requirement through the SDLC agents, query the RAG store, route requests through the supervisor, re-plan a meeting around travel time, and play a meeting through the assistant
+- A simulated Pass@5 evaluation run with a documented-results view, and a live terminal for browsing repositories by topic
+- Custom SVG icons and project diagrams that draw themselves
+- Self-hosted fonts and libraries: the page makes no third-party requests
+- Responsive, keyboard accessible, and fully readable with reduced motion or without WebGL
 
 ## Stack
 
-Plain HTML5, CSS3, and vanilla JS, deployed with GitHub Pages. No build step: push to `master` and it's live.
+HTML, CSS, and vanilla JavaScript, deployed with GitHub Pages. Push to `master` and it is live.
+
+The only built file is the 3D scene. After editing `src/scene.js`, rebuild it:
+
+```
+npm install three esbuild
+npx esbuild src/scene.js --bundle --minify --format=iife --outfile=assets/js/scene.min.js
+```
 
 ## Structure
 
 ```
-index.html                # single-page site
+index.html
 assets/css/portfolio.css
-assets/js/portfolio.js
-assets/fonts/             # self-hosted fonts (SIL Open Font License)
-assets/img/profile.jpg    # profile photo
-assets/pdf/               # resume
+assets/js/portfolio.js      # interactions and scroll choreography
+assets/js/scene.min.js      # bundled 3D scene (built from src/scene.js)
+assets/vendor/              # GSAP, ScrollTrigger, Lenis
+assets/fonts/               # self-hosted fonts (SIL Open Font License)
+assets/img/                 # portrait crops and favicon
+assets/pdf/                 # resume
+src/scene.js                # 3D scene source
+.claude/agents/             # portfolio design review agent
 ```
+
+## Design review
+
+`.claude/agents/portfolio-design-reviewer.md` defines a review agent that renders the site at three
+sizes, scores it across ten categories, and passes or fails it. Run it before merging visual changes.
 
 ## 📬 Contact
 
