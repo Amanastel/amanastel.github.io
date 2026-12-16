@@ -1210,3 +1210,7 @@ body.cursor-hovering .cursor-dot {
   .hero__chip--2 { right: -6%; }
   .hero__chip--3 { left: 0; }
 }
+
+/* inline links inside project cards */
+.feature__desc a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.feature__info h3 a:hover { color: var(--accent); }
