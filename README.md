@@ -1,6 +1,6 @@
 # Aman Kumar — Portfolio
 
-Personal portfolio of **Aman Kumar**, AI Software Engineer — building production-grade AI platforms, multi-agent systems, enterprise RAG, and real-time Voice AI.
+Personal portfolio of **Aman Kumar**, AI/ML Engineer — LLM evaluation and benchmarking, production-grade AI platforms, multi-agent systems, and enterprise RAG.
 
 **Live site:** [amanastel.github.io](https://amanastel.github.io)
 

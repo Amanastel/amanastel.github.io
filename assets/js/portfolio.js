@@ -5,6 +5,7 @@
 // ---------- typing effect ----------
 const roles = [
   "AI platforms.",
+  "LLM evaluation benchmarks.",
   "multi-agent systems.",
   "enterprise RAG pipelines.",
   "real-time Voice AI.",
