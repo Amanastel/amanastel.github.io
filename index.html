@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" href="assets/img/favicon.png" />
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/portfolio.css?v=16" />
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=17" />
   <script>
     // hide animated blocks until the choreography starts; never leave them hidden if scripts fail
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -439,6 +439,46 @@
       </div>
     </section>
 
+    <!-- ======= AI core ======= -->
+    <section class="section" id="core">
+      <div class="wrap core">
+        <h2 class="section__title">The system at work</h2>
+        <div class="core__stage" id="core-stage">
+          <canvas class="core__canvas" id="core-canvas" aria-hidden="true"></canvas>
+          <svg class="core__fallback" viewBox="0 0 400 360" aria-hidden="true">
+            <ellipse cx="200" cy="180" rx="150" ry="118" class="fr fr--a"/><ellipse cx="200" cy="180" rx="112" ry="46" class="fr fr--b"/>
+            <ellipse cx="200" cy="180" rx="60" ry="96" class="fr fr--b"/><circle cx="200" cy="180" r="74" class="fr fr--a"/>
+            <circle cx="200" cy="180" r="40" class="fcore"/><circle cx="200" cy="180" r="15" class="fheart"/>
+          </svg>
+          <button type="button" class="core__hit" id="core-hit" aria-label="Send a signal through the core"></button>
+          <button type="button" class="core__node" data-core="0" aria-pressed="false" aria-label="Stream 1: AI Task Benchmark Pipeline"><span>1</span></button>
+          <button type="button" class="core__node" data-core="1" aria-pressed="false" aria-label="Stream 2: AI-Powered SDLC Assistant Platform"><span>2</span></button>
+          <button type="button" class="core__node" data-core="2" aria-pressed="false" aria-label="Stream 3: Enterprise RAG, MCP API and AI Governance Suite"><span>3</span></button>
+          <button type="button" class="core__node" data-core="3" aria-pressed="false" aria-label="Stream 4: Enterprise AI Agent Platform"><span>4</span></button>
+          <button type="button" class="core__node" data-core="4" aria-pressed="false" aria-label="Stream 5: AI Scheduling Platform"><span>5</span></button>
+          <button type="button" class="core__node" data-core="5" aria-pressed="false" aria-label="Stream 6: AI Meeting Assistant"><span>6</span></button>
+        </div>
+        <div class="core__panel">
+          <p class="about__lead">Six data streams feed one core, one stream for each project I have built.</p>
+          <div class="core__readout">
+            <p class="core__status mono"><span class="core__led" aria-hidden="true"></span><span id="core-status" aria-live="polite">Idle. Six streams open.</span></p>
+            <h3 id="core-title">Select a stream</h3>
+            <p id="core-text">Choose a numbered node or a project below to see what that stream carries. Tap the core to send a signal, or drag to turn it.</p>
+            <p class="core__stack" id="core-stack"></p>
+            <a class="btn btn--primary" id="core-open" href="#projects" hidden>Open the demo</a>
+          </div>
+          <div class="core__list" role="group" aria-label="Project streams">
+            <button type="button" data-core="0" aria-pressed="false"><b>1</b>Benchmark pipeline</button>
+            <button type="button" data-core="1" aria-pressed="false"><b>2</b>SDLC assistant</button>
+            <button type="button" data-core="2" aria-pressed="false"><b>3</b>RAG and MCP suite</button>
+            <button type="button" data-core="3" aria-pressed="false"><b>4</b>Agent platform</button>
+            <button type="button" data-core="4" aria-pressed="false"><b>5</b>Scheduling</button>
+            <button type="button" data-core="5" aria-pressed="false"><b>6</b>Meeting assistant</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ======= Projects ======= -->
     <section class="section" id="projects">
       <div class="wrap">
@@ -713,6 +753,6 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/js/portfolio.js?v=16" defer></script>
+  <script src="assets/js/portfolio.js?v=17" defer></script>
 </body>
 </html>

@@ -532,8 +532,11 @@
   function mix(a, b, t) { return a + (b - a) * t; }
   var lastCaption = -1;
 
+  var lastScrollY = window.scrollY;
   function onScroll() {
     var y = window.scrollY, vh = window.innerHeight;
+    if (coreScene) coreScene.boost(Math.min(0.35, Math.abs(y - lastScrollY) / 900));
+    lastScrollY = y;
     header.classList.toggle("is-stuck", y > 8);
     var max = document.documentElement.scrollHeight - vh;
     if (progressBar) progressBar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0).toFixed(4) + ")";
@@ -617,6 +620,80 @@
     tick(); setInterval(tick, 30000);
   }
 
+  /* ---------- the AI core: six project streams into one core ---------- */
+  var coreScene = null;
+  var CORE = [
+    ["AI Task Benchmark Pipeline", "Carries a Python repository in and validated benchmark tasks out: pinned, containerized, and checked by six validation gates.", "Python, Docker, mutation testing", "pipe"],
+    ["AI-Powered SDLC Assistant Platform", "Carries a requirement through analysis, story and test agents until it lands as Azure DevOps work items.", "FastAPI, LangChain, LangGraph, MCP", "sdlc"],
+    ["Enterprise RAG, MCP API and AI Governance Suite", "Carries a question to the document store and back as a source-grounded answer, validated and traced in LangSmith.", "RAG, MCP, LangSmith, vector search", "rag"],
+    ["Enterprise AI Agent Platform", "Carries each request to a supervisor, which routes it to a knowledge, voice, or workflow agent.", "LangChain, LangGraph, ChromaDB, LiveKit", "sup"],
+    ["AI Scheduling Platform", "Carries meeting requests to supervisor-worker agents that plan around calendars and travel time.", "FastAPI, LangGraph, Google Maps", "cal"],
+    ["AI Meeting Assistant", "Carries meeting audio through transcription, summary, and follow-ups into the CRM.", "Spring Boot, GPT, Mistral, Llama", "meet"],
+  ];
+  var goToProject = function (i) {
+    var card = $$(".project")[i]; if (!card) return;
+    if (lenis) lenis.scrollTo(card, { offset: -90, duration: 1.2 }); else card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  };
+  (function () {
+    var stage = $("#core-stage"); if (!stage) return;
+    var nodes = $$(".core__node", stage), listBtns = $$(".core__list [data-core]"), hit = $("#core-hit");
+    var readout = $(".core__readout"), status = $("#core-status"), title = $("#core-title"), text = $("#core-text"), stack = $("#core-stack"), open = $("#core-open");
+    var selected = -1, idleTimer = 0;
+    // resting positions, used when the 3D core is unavailable
+    nodes.forEach(function (n, i) {
+      var a = (i / 6) * Math.PI * 2 + Math.PI / 6;
+      n.style.setProperty("--x", (50 + Math.cos(a) * 37).toFixed(2) + "%"); n.style.setProperty("--y", (50 - Math.sin(a) * 33).toFixed(2) + "%");
+    });
+    function select(i) {
+      selected = selected === i ? -1 : i;
+      nodes.concat(listBtns).forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-core") === selected)); });
+      readout.classList.toggle("is-active", selected >= 0);
+      if (selected < 0) {
+        status.textContent = "Idle. Six streams open."; title.textContent = "Select a stream";
+        text.textContent = "Choose a numbered node or a project below to see what that stream carries. Tap the core to send a signal, or drag to turn it.";
+        stack.textContent = ""; open.hidden = true;
+      } else {
+        var d = CORE[selected];
+        status.textContent = "Stream " + (selected + 1) + " active"; title.textContent = d[0]; text.textContent = d[1]; stack.textContent = d[2]; open.hidden = false;
+        if (animate) gsap.from([title, text, stack, open], { opacity: 0, y: 10, duration: 0.45, stagger: 0.06, ease: "power3.out", overwrite: true, clearProps: "opacity,transform" });
+      }
+      if (coreScene) coreScene.select(selected);
+    }
+    nodes.concat(listBtns).forEach(function (b) { b.addEventListener("click", function (e) { e.stopPropagation(); select(+b.getAttribute("data-core")); }); });
+    open.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); if (selected >= 0) goToProject(selected); });
+    function fire() {
+      hit.classList.remove("is-fired"); void hit.offsetWidth; hit.classList.add("is-fired");
+      if (coreScene) coreScene.pulse();
+      var was = status.textContent;
+      status.textContent = "Signal sent through the core";
+      clearTimeout(idleTimer); idleTimer = setTimeout(function () { status.textContent = selected >= 0 ? "Stream " + (selected + 1) + " active" : "Idle. Six streams open."; }, 1400);
+    }
+    hit.addEventListener("click", function (e) { e.stopPropagation(); fire(); });
+    // pointer: look toward the cursor, drag to turn
+    var down = false, lastX = 0;
+    stage.addEventListener("pointermove", function (e) {
+      if (!coreScene) return;
+      var r = stage.getBoundingClientRect();
+      if (e.pointerType === "mouse") coreScene.pointer((e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5);
+      if (down) { coreScene.drag(e.clientX - lastX); lastX = e.clientX; }
+    });
+    stage.addEventListener("pointerleave", function () { if (coreScene) coreScene.pointer(0, 0); });
+    stage.addEventListener("pointerdown", function (e) {
+      if (!coreScene || e.target.closest("button")) return;
+      down = true; lastX = e.clientX; coreScene.hold(true); stage.classList.add("is-dragging");
+    });
+    function release() { if (down) { down = false; coreScene.hold(false); stage.classList.remove("is-dragging"); } }
+    window.addEventListener("pointerup", release); window.addEventListener("pointercancel", release);
+    window.__coreSetup = function (api) {
+      coreScene = api;
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { coreScene.setVisible(en[0].isIntersecting); }, { rootMargin: "120px" }).observe(stage);
+      else coreScene.setVisible(true);
+      window.addEventListener("resize", function () { coreScene.resize(); });
+      if (selected >= 0) coreScene.select(selected);
+    };
+    window.__coreNodes = nodes;
+  })();
+
   /* ---------- 3D scene: loaded after first paint ---------- */
   function loadScene() {
     var canvas = $("#scene");
@@ -624,11 +701,21 @@
     var probeCanvas = document.createElement("canvas");
     if (!(probeCanvas.getContext("webgl2") || probeCanvas.getContext("webgl"))) return;
     var s = document.createElement("script");
-    s.src = "assets/js/scene.min.js?v=16"; s.async = true;
+    s.src = "assets/js/scene.min.js?v=17"; s.async = true;
     s.onload = function () {
       if (!window.PortfolioScene) return;
       scene = window.PortfolioScene.initScene(canvas, { mobile: isMobile || !finePointer });
       if (!scene) return;
+      var coreCanvas = $("#core-canvas");
+      if (coreCanvas && window.__coreSetup) {
+        root.classList.add("has-core");     // the canvas must be laid out before it is measured
+        var nodes = window.__coreNodes;
+        var api = window.PortfolioScene.initCore(coreCanvas, {
+          mobile: isMobile || !finePointer,
+          onFrame: function (pts) { for (var i = 0; i < nodes.length; i++) { nodes[i].style.setProperty("--x", pts[i].x.toFixed(2) + "%"); nodes[i].style.setProperty("--y", pts[i].y.toFixed(2) + "%"); } },
+        });
+        if (api) window.__coreSetup(api); else root.classList.remove("has-core");
+      }
       root.classList.add("has-webgl");
       if (hasGsap) ScrollTrigger.refresh();     // the small-screen stages now take up space
       measureAnchors(); onScroll();
@@ -733,10 +820,16 @@
     mm.add("(min-width: 1100px) and (min-height: 800px)", function () {
       root.classList.add("is-horizontal");
       var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth); };
+      var prevGo = goToProject;
+      goToProject = function (i) {
+        var st = ScrollTrigger.getById("projects"); if (!st) return prevGo(i);
+        var y = st.start + (st.end - st.start) * (i / (projects.length - 1));
+        if (lenis) lenis.scrollTo(y, { duration: 1.4 }); else window.scrollTo(0, y);
+      };
       var tween = gsap.to(track, {
         x: function () { return -dist(); }, ease: "none",
         scrollTrigger: {
-          trigger: "#projects", start: "top top", end: function () { return "+=" + dist(); },
+          id: "projects", trigger: "#projects", start: "top top", end: function () { return "+=" + dist(); },
           pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1,
           onUpdate: function (self) { if (bar) bar.style.transform = "scaleX(" + self.progress.toFixed(4) + ")"; },
         },
@@ -744,13 +837,18 @@
       projects.forEach(function (card) {
         gsap.from(card, { opacity: 0.25, scale: 0.92, ease: "none", immediateRender: false, scrollTrigger: { trigger: card, containerAnimation: tween, start: "left 100%", end: "left 62%", scrub: true } });
       });
-      return function () { root.classList.remove("is-horizontal"); gsap.set(track, { clearProps: "transform" }); };
+      return function () { root.classList.remove("is-horizontal"); gsap.set(track, { clearProps: "transform" }); goToProject = prevGo; };
     });
     mm.add("(max-width: 1099px), (max-height: 799px)", function () {
       projects.forEach(function (card, i) {
         gsap.from(card, { opacity: 0, y: 50, duration: 1, delay: (i % 2) * 0.1, scrollTrigger: { trigger: card, start: "top 88%", once: true } });
       });
     });
+
+    // AI core: the stage powers up, the panel follows
+    gsap.from("#core-stage", { opacity: 0, scale: 0.82, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: "#core-stage", start: "top 82%", once: true } });
+    gsap.from(".core__node", { opacity: 0, scale: 0, duration: 0.6, stagger: 0.08, delay: 0.5, ease: "back.out(2)", scrollTrigger: { trigger: "#core-stage", start: "top 82%", once: true } });
+    gsap.from(".core__panel > *, .core__list button", { opacity: 0, y: 24, duration: 0.8, stagger: 0.06, scrollTrigger: { trigger: ".core__panel", start: "top 84%", once: true } });
 
     // GitHub: copy cascades, the terminal prints line by line
     gsap.from(".github__copy > *", { opacity: 0, y: 26, stagger: 0.1, scrollTrigger: { trigger: ".github__copy", start: "top 82%", once: true } });

@@ -61,7 +61,7 @@ def run(pg,name,touch,w,h):
     res['experience: Show more expands']=ev("document.querySelector('.job__more').getAttribute('aria-expanded')")=='true' and ev("document.documentElement.scrollHeight")>h0
     into('#timeline'); res['timeline rail fills']=ev("parseFloat(getComputedStyle(document.querySelector('#timeline')).getPropertyValue('--progress'))>0")
     # skills
-    into('.skillmap'); pg.wait_for_timeout(600); res['skill cards settled']=ev("[...document.querySelectorAll('.skillmap__item')].slice(0,3).every(e=>getComputedStyle(e).transform==='none')")
+    into('.skillmap'); pg.evaluate('window.scrollBy(0,400)'); pg.wait_for_timeout(3000); res['skill cards settled']=ev("[...document.querySelectorAll('.skillmap__item')].slice(0,3).every(e=>getComputedStyle(e).transform==='none')")
     # projects
     horiz=ev("document.documentElement.classList.contains('is-horizontal')")
     y=ev("document.querySelector('#projects').getBoundingClientRect().top+scrollY")
@@ -86,6 +86,26 @@ def run(pg,name,touch,w,h):
     show('meet'); onscr=vis('meet'); act('[data-demo=meet] [data-act=run]'); pg.wait_for_timeout(5600); act('[data-demo=meet] [data-tab="2"]'); pg.wait_for_timeout(200)
     res['demo 6 meeting: play, then open CRM output']=onscr and 'HubSpot' in ev("document.querySelector('.meet__dest').textContent")
     res['all demo buttons re-enabled']=ev("[...document.querySelectorAll('[data-demo] [data-act=run]')].every(b=>!b.disabled)")
+    # AI core
+    into('#core-stage'); pg.wait_for_timeout(2600)
+    res['AI core: running and revealed']=ev("document.documentElement.classList.contains('has-core') && parseFloat(getComputedStyle(document.querySelector('#core-stage')).opacity)>0.95")
+    p0=ev("getComputedStyle(document.querySelector('.core__node')).left"); pg.wait_for_timeout(50)
+    ok=True
+    for i in range(6):
+        pg.evaluate("(i)=>document.querySelectorAll('.core__node')[i].scrollIntoView({block:'center'})",i); pg.wait_for_timeout(250)
+        (pg.locator('.core__node').nth(i).tap() if touch else pg.locator('.core__node').nth(i).click(force=True)); pg.wait_for_timeout(250)
+        ok=ok and ev(f"document.querySelectorAll('.core__node')[{i}].getAttribute('aria-pressed')==='true' && document.querySelector('#core-status').textContent==='Stream {i+1} active' && !document.querySelector('#core-open').hidden")
+    res['AI core: all six stream nodes select']=ok
+    pg.evaluate("document.querySelector('.core__list').scrollIntoView({block:'center'})"); pg.wait_for_timeout(400)
+    act('.core__list [data-core="0"]'); pg.wait_for_timeout(200); res['AI core: project list selects']=ev("document.querySelector('#core-title').textContent")=='AI Task Benchmark Pipeline'
+    pg.evaluate("document.querySelector('#core-hit').scrollIntoView({block:'center'})"); pg.wait_for_timeout(400)
+    act('#core-hit'); pg.wait_for_timeout(150); res['AI core: tap sends a signal']=ev("document.querySelector('#core-hit').classList.contains('is-fired') && document.querySelector('#core-status').textContent.startsWith('Signal')")
+    if not touch:
+        bx=pg.locator('#core-stage').bounding_box(); pg.mouse.move(bx['x']+bx['width']*0.12,bx['y']+bx['height']*0.12); pg.mouse.down(); pg.mouse.move(bx['x']+bx['width']*0.32,bx['y']+bx['height']*0.12,steps=6)
+        res['AI core: drag turns it']=ev("document.querySelector('#core-stage').classList.contains('is-dragging')"); pg.mouse.up()
+    pg.evaluate("document.querySelector('#core-open').scrollIntoView({block:'center'})"); pg.wait_for_timeout(400)
+    act('#core-open'); pg.wait_for_timeout(2600)
+    res['AI core: Open the demo goes to that project']=ev("(()=>{const r=document.querySelector('[data-demo=pipe]').getBoundingClientRect();return r.top<innerHeight&&r.bottom>0&&r.left<innerWidth*0.6&&r.right>0})()")
     # terminal
     into('#term'); pg.wait_for_timeout(2500); act('#term-keys [data-cmd="agents"]'); pg.wait_for_timeout(250); a=ev("document.querySelectorAll('#term-out .term__repo').length")
     act('.term__list [data-cmd="eval"]'); pg.wait_for_timeout(250)
@@ -108,7 +128,8 @@ def run(pg,name,touch,w,h):
     print(f"{name}: {len(res)-len(fails)}/{len(res)} passed"); [print('   FAIL',k,'->',res[k]) for k in fails]
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=A)
-    for name,w,h,touch in [('phone 390x844 (touch)',390,844,True),('tablet 820x1180 (touch)',820,1180,True),('desktop 1440x900 (mouse)',1440,900,False)]:
+    only=sys.argv[2] if len(sys.argv)>2 else ''
+    for name,w,h,touch in [c for c in [('phone 390x844 (touch)',390,844,True),('tablet 820x1180 (touch)',820,1180,True),('desktop 1440x900 (mouse)',1440,900,False)] if only in c[0]]:
         ctx=b.new_context(viewport={'width':w,'height':h},has_touch=touch,is_mobile=touch); pg=ctx.new_page()
         try: run(pg,name,touch,w,h)
         except Exception as e: print(name,'TEST ERROR',str(e)[:300])

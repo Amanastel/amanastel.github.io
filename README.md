@@ -9,6 +9,7 @@ Personal portfolio of **Aman Kumar**, AI/ML Engineer — LLM evaluation and benc
 - One scroll-driven WebGL scene (Three.js): a single particle system that morphs between an agent graph, a neural network, a Pass@5 matrix, a data-flow helix, and an embedding space as you move through the page
 - GSAP ScrollTrigger choreography: word-by-word headline reveals, cards that tilt in, a portrait wipe, a timeline that fills as you read, and a pinned horizontal project track on wide screens
 - Lenis smooth scrolling on desktop
+- An original holographic AI core: an energy core in a wireframe lattice with dashed rings, an orbiting particle shell and six data streams, one per project. It follows the pointer, pulses when tapped, speeds up as you scroll, and lights the stream of the project you select
 - An interactive demo for every project: run the benchmark pipeline, follow a requirement through the SDLC agents, query the RAG store, route requests through the supervisor, re-plan a meeting around travel time, and play a meeting through the assistant
 - A simulated Pass@5 evaluation run with a documented-results view, and a live terminal for browsing repositories by topic
 - The 3D scene responds to touch and mouse: tap or click to send a signal through it, drag to turn it. On phones and tablets each formation gets its own stage
