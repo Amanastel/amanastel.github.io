@@ -4,20 +4,37 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aman Kumar — AI/ML Engineer</title>
-  <meta name="description" content="Aman Kumar is an AI/ML Engineer working on LLM evaluation and benchmarking, production-grade AI platforms, multi-agent systems, and enterprise RAG. 3+ years across Fortune 500 enterprises and 0-to-1 startups." />
+  <meta name="description" content="Aman Kumar is an AI/ML Engineer working on LLM evaluation and benchmarking, production-grade AI platforms, multi-agent systems, and enterprise RAG. 4+ years across Fortune 500 enterprises and 0-to-1 startups." />
   <meta name="author" content="Aman Kumar" />
   <meta name="theme-color" content="#0c1220" />
   <meta property="og:title" content="Aman Kumar — AI/ML Engineer" />
   <meta property="og:description" content="LLM evaluation and benchmarking, multi-agent systems, enterprise RAG, MCP, and LLM infrastructure." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/img/profile.jpg" />
-  <link rel="icon" type="image/png" href="assets/img/profile.jpg" />
+  <meta property="og:image" content="https://amanastel.github.io/assets/img/profile-1000.jpg" />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/portfolio.css?v=10" />
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=13" />
+  <script>
+    // hide animated blocks until the choreography starts; never leave them hidden if scripts fail
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("anim");
+      setTimeout(function () { if (!window.gsap) document.documentElement.classList.remove("anim"); }, 3000);
+    }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop__glow backdrop__glow--a"></div>
+    <div class="backdrop__glow backdrop__glow--b"></div>
+    <div class="backdrop__grid"></div>
+    <canvas class="backdrop__canvas" id="scene"></canvas>
+    <div class="backdrop__vignette"></div>
+  </div>
+  <p class="scene-caption" id="scene-caption" aria-hidden="true"><span class="scene-caption__dot"></span><span id="scene-caption-text">Agent graph</span></p>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
   <header class="site-header" id="header">
     <nav class="nav wrap" aria-label="Primary">
@@ -26,6 +43,7 @@
         <span></span><span></span>
       </button>
       <ul class="nav__menu" id="nav-menu">
+        <li><a href="#focus" class="nav__link">Focus</a></li>
         <li><a href="#about" class="nav__link">About</a></li>
         <li><a href="#experience" class="nav__link">Experience</a></li>
         <li><a href="#skills" class="nav__link">Skills</a></li>
@@ -41,49 +59,84 @@
     <section class="hero" id="home">
       <div class="wrap hero__grid">
         <div class="hero__copy">
-          <p class="hero__who">Aman Kumar, AI/ML Engineer</p>
-          <h1 class="hero__title">I build AI systems, then measure whether they work.</h1>
+          <p class="hero__who">AI/ML Engineer and AI Agent Engineer</p>
+          <h1 class="hero__title">Aman Kumar</h1>
+          <p class="hero__statement">I build AI systems, then measure whether they work.</p>
           <p class="hero__lede">
-            3+ years across Fortune&nbsp;500 enterprises and 0-to-1 startups: LLM evaluation and
-            benchmarking, multi-agent systems, enterprise RAG, and LLM infrastructure.
+            AI agents and multi-agent systems, LLM evaluation and benchmarking, RAG and MCP, and the ML
+            infrastructure that serves them. 4+ years across Fortune&nbsp;500 enterprises and 0-to-1 startups.
           </p>
           <div class="hero__actions">
-            <a href="#projects" class="btn btn--primary">See the work</a>
+            <a href="#projects" class="btn btn--primary" data-magnetic>See the work</a>
             <a href="mailto:amankumar.ak0012@gmail.com" class="btn btn--ghost">Email me</a>
           </div>
           <p class="hero__status"><span class="pulse" aria-hidden="true"></span>Available for AI engineering work</p>
         </div>
 
-        <!-- Signature element: a simulated Pass@5 evaluation run -->
-        <figure class="evalrun" id="evalrun" aria-labelledby="evalrun-cap">
-          <div class="evalrun__head">
-            <span class="evalrun__title mono">pass@5 run</span>
-            <span class="evalrun__state mono" id="evalrun-state">queued</span>
+        <div class="hero__stage" id="hero-stage">
+          <div class="hero__core" id="hero-core">
+            <img src="assets/img/profile-hero.jpg" alt="Portrait of Aman Kumar" width="520" height="520" fetchpriority="high" decoding="async" />
           </div>
-          <div class="evalrun__cols mono" aria-hidden="true">
-            <span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span></span>
-          </div>
-          <div class="evalrun__grid" id="evalrun-grid" role="img" aria-label="Grid of six tasks with five attempts each, resolving to pass or fail"></div>
-          <div class="evalrun__foot">
-            <p class="evalrun__sum mono" id="evalrun-sum" aria-live="polite">&nbsp;</p>
-            <button class="evalrun__btn" id="evalrun-btn" type="button">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
-              Run again
-            </button>
-          </div>
-          <figcaption id="evalrun-cap">
-            A simulated run, not real results. Under Pass@5 a task counts as solved when any of its
-            five attempts passes the verifier.
-          </figcaption>
-        </figure>
+          <!-- shown only when WebGL or motion is unavailable -->
+          <svg class="hero__fallback" viewBox="0 0 420 360" role="img" aria-label="Diagram of a supervisor agent connected to six specialist agents">
+            <g class="fb-lines"><path d="M210 180 340 150M210 180 290 300M210 180 130 300M210 180 80 150M210 180 150 50M210 180 290 60M340 150 290 300M290 300 130 300M130 300 80 150M80 150 150 50M150 50 290 60M290 60 340 150"/></g>
+            <g class="fb-nodes"><circle cx="340" cy="150" r="14"/><circle cx="290" cy="300" r="14"/><circle cx="130" cy="300" r="14"/><circle cx="80" cy="150" r="14"/><circle cx="150" cy="50" r="14"/><circle cx="290" cy="60" r="14"/></g>
+            <circle class="fb-core" cx="210" cy="180" r="26"/>
+          </svg>
+          <ul class="hero__legend" aria-hidden="true">
+            <li><span class="key key--amber"></span>Supervisor agent</li>
+            <li><span class="key key--bone"></span>Specialist agents</li>
+            <li><span class="key key--blue"></span>Messages in flight</li>
+          </ul>
+        </div>
       </div>
 
       <dl class="facts wrap">
-        <div><dt>Years of experience</dt><dd>3+</dd></div>
+        <div><dt>Years of experience</dt><dd>4+</dd></div>
         <div><dt>AI inference cost reduction</dt><dd>45%</dd></div>
         <div><dt>Platform uptime</dt><dd>99.99%</dd></div>
         <div><dt>Production APIs shipped</dt><dd>50+</dd></div>
       </dl>
+    </section>
+
+    <!-- ======= Focus areas ======= -->
+    <section class="section" id="focus">
+      <div class="wrap">
+        <h2 class="section__title">What I work on</h2>
+        <ul class="focus">
+          <li class="focus__item">
+            <svg class="focus__icon" viewBox="0 0 48 48" aria-hidden="true"><path class="s" d="M24 24 9 12M24 24l15-12M24 24 9 38M24 24l15 14"/><circle class="a" cx="24" cy="24" r="6"/><circle class="s" cx="9" cy="12" r="3.5"/><circle class="s" cx="39" cy="12" r="3.5"/><circle class="s" cx="9" cy="38" r="3.5"/><circle class="s" cx="39" cy="38" r="3.5"/></svg>
+            <h3>AI agents and multi-agent systems</h3>
+            <p>Supervisor-worker orchestration with LangChain and LangGraph, custom agents for VS Code, Cursor, Claude Code, and IntelliJ IDEA, and tool integrations over MCP.</p>
+          </li>
+          <li class="focus__item">
+            <svg class="focus__icon" viewBox="0 0 48 48" aria-hidden="true"><rect class="s" x="6" y="8" width="36" height="32" rx="4"/><path class="s" d="M6 18h36M18 18v22M30 18v22M6 29h36"/><path class="a" d="m9.5 23.5 2 2 4-4M33.5 34.5l2 2 4-4"/></svg>
+            <h3>LLM engineering and evaluation</h3>
+            <p>Model comparison across GPT, Claude, and Qwen, evaluation scripts, automated validation checks, and regression tests for agent outputs.</p>
+          </li>
+          <li class="focus__item">
+            <svg class="focus__icon" viewBox="0 0 48 48" aria-hidden="true"><path class="s" d="M8 6h14l6 6v16H8zM22 6v6h6"/><path class="s" d="M12 18h10M12 23h8"/><circle class="a" cx="31" cy="31" r="7"/><path class="a" d="m36 36 6 6"/></svg>
+            <h3>RAG and MCP</h3>
+            <p>Enterprise RAG with multi-format ingestion, vector search, and source-grounded retrieval, plus MCP servers and API integrations that connect agents to enterprise systems.</p>
+          </li>
+          <li class="focus__item">
+            <svg class="focus__icon" viewBox="0 0 48 48" aria-hidden="true"><path class="s" d="M6 42h36"/><path class="s" d="M11 42V28M20 42V16M29 42V22"/><path class="a" d="M38 42V8"/><path class="a" d="m33 13 5-5 5 5"/></svg>
+            <h3>Model benchmarking and Pass@K</h3>
+            <p>Software engineering benchmark tasks for coding agents and frontier models, Pass@2 and Pass@5 experiments, verifier analysis, and agent trajectory evaluation.</p>
+          </li>
+          <li class="focus__item">
+            <svg class="focus__icon" viewBox="0 0 48 48" aria-hidden="true"><rect class="s" x="4" y="18" width="12" height="12" rx="3"/><rect class="a" x="18" y="18" width="12" height="12" rx="3"/><rect class="s" x="32" y="18" width="12" height="12" rx="3"/><path class="s" d="M10 18V9h28v9M10 30v9h28v-9"/></svg>
+            <h3>ML engineering and MLOps</h3>
+            <p>Model serving with vLLM and NVIDIA NIM on Amazon EKS and AWS SageMaker, Databricks pipelines with PySpark, Delta Tables, and MLflow, and infrastructure as code with Terraform.</p>
+          </li>
+          <li class="focus__item">
+            <svg class="focus__icon" viewBox="0 0 48 48" aria-hidden="true"><path class="a" d="m24 6 18 9-18 9-18-9z"/><path class="s" d="m6 24 18 9 18-9M6 33l18 9 18-9"/></svg>
+            <h3>Enterprise AI platforms</h3>
+            <p>Production platforms on Python and FastAPI microservices across Azure, AWS, and GCP, with LangSmith and Datadog observability and cost-aware LLM routing.</p>
+          </li>
+        </ul>
+        <p class="stack"><span class="stack__label">Core stack</span> Python, Java, LangChain, LangGraph, FastAPI, Databricks, AWS, Azure, and GCP, with exposure to PyTorch.</p>
+      </div>
     </section>
 
     <!-- ======= About ======= -->
@@ -96,7 +149,7 @@
             production, and then checking how well they actually work.
           </p>
           <p>
-            Over the last 3+ years I've gone from <strong>sole founding backend engineer</strong> of an AI
+            Over the last 4+ years I've gone from <strong>sole founding backend engineer</strong> of an AI
             SaaS startup to building <strong>enterprise AI platforms for a Fortune 500 company</strong>.
             Most of that work sits where agentic AI meets solid backend engineering: multi-agent systems
             with LangChain, LangGraph, and the Model Context Protocol (MCP), enterprise RAG pipelines
@@ -116,7 +169,13 @@
           </p>
         </div>
         <aside class="about__side">
-          <img src="assets/img/profile.jpg" alt="Portrait of Aman Kumar" class="about__photo" width="320" height="320" loading="lazy" />
+          <figure class="portrait" id="portrait">
+            <div class="portrait__frame" aria-hidden="true"></div>
+            <div class="portrait__mask">
+              <img src="assets/img/profile-640.jpg" srcset="assets/img/profile-640.jpg 640w, assets/img/profile-1000.jpg 1000w" sizes="(max-width: 960px) 60vw, 340px" alt="Portrait of Aman Kumar" class="portrait__img" width="640" height="800" loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="portrait__plate"><strong>Aman Kumar</strong><span>AI/ML Engineer</span></figcaption>
+          </figure>
           <dl class="about__now">
             <div>
               <dt>Now</dt>
@@ -129,6 +188,67 @@
             </div>
           </dl>
         </aside>
+      </div>
+    </section>
+
+    <!-- ======= Evaluation ======= -->
+    <section class="section" id="evaluation">
+      <div class="wrap evaluation">
+        <h2 class="section__title">How I measure a model</h2>
+        <div class="evaluation__copy">
+          <p class="about__lead">A single passing run tells you little. A model that solves a task once in five tries is not the same as one that solves it every time.</p>
+          <p>
+            That is what Pass@K captures. I have created benchmark tasks evaluated with Pass@2 and Pass@5,
+            run Pass@K experiments across Qwen variants and reference models, and compared GPT, Claude, and
+            Qwen models for an enterprise agent, backed by evaluation scripts with P1–P6 rule enforcement,
+            27 lint checks, and 54 passing automated tests.
+          </p>
+          <ul class="evaluation__list">
+            <li>Deterministic verifiers decide pass or fail, with no model in the loop.</li>
+            <li>Failure patterns and task difficulty are analyzed, not just the headline score.</li>
+            <li>Regression tests keep an agent from quietly getting worse.</li>
+          </ul>
+        </div>
+        <figure class="evalrun" id="evalrun" aria-labelledby="evalrun-cap">
+          <div class="evalrun__tabs" role="tablist" aria-label="Evaluation views">
+            <button type="button" role="tab" aria-selected="true" data-view="sim">Simulated run</button>
+            <button type="button" role="tab" aria-selected="false" data-view="doc">Documented results</button>
+          </div>
+          <div class="evalrun__doc" id="evalrun-doc" hidden>
+            <div class="result">
+              <p class="result__label">OQ Agent model comparison, one documented test case (R Systems)</p>
+              <div class="result__row"><span>Claude Sonnet 5.5</span><span class="result__bar"><i style="--v:0.97"></i></span><b>97/100</b></div>
+              <p class="result__note">The strongest of the GPT, Claude, and Qwen models tested. Other scores are not published here.</p>
+            </div>
+            <div class="result">
+              <p class="result__label">Pass@K experiment, one documented run (Handshake AI)</p>
+              <div class="result__row"><span>Reference model</span><span class="result__dots" data-pass="3" data-total="3"></span><b>3/3</b></div>
+              <div class="result__row"><span>Qwen variants</span><span class="result__dots" data-pass="0" data-total="6"></span><b>0/6</b></div>
+              <p class="result__note">Cases passed out of cases evaluated.</p>
+            </div>
+          </div>
+          <div class="evalrun__sim" id="evalrun-sim">
+          <div class="evalrun__head">
+            <span class="evalrun__title mono">pass@5 run</span>
+            <span class="evalrun__state mono" id="evalrun-state">queued</span>
+          </div>
+          <div class="evalrun__cols mono" aria-hidden="true">
+            <span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span></span>
+          </div>
+          <div class="evalrun__grid" id="evalrun-grid" role="img" aria-label="Grid of six tasks with five attempts each, resolving to pass or fail"></div>
+          <div class="evalrun__foot">
+            <p class="evalrun__sum mono" id="evalrun-sum" aria-live="polite">&nbsp;</p>
+            <button class="evalrun__btn" id="evalrun-btn" type="button">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+              Run again
+            </button>
+          </div>
+          </div>
+          <figcaption id="evalrun-cap">
+            The simulated run is illustrative. Under Pass@5 a task counts as solved when any of its
+            five attempts passes the verifier. Documented results are from my own work.
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -245,17 +365,53 @@
     <section class="section" id="skills">
       <div class="wrap">
         <h2 class="section__title">Skills</h2>
-        <dl class="spec">
-          <div><dt>AI/ML and LLM evaluation</dt><dd>LLM benchmarking, Pass@K (Pass@2, Pass@5), model comparison, coding-agent evaluation, agent trajectory evaluation, benchmark task design, Terminal Bench, automated code verification, regression testing</dd></div>
-          <div><dt>Agentic AI and LLM tooling</dt><dd>LangChain, LangGraph, Model Context Protocol (MCP), multi-agent systems, enterprise RAG, Hugging Face Transformers, Claude Code, LiveKit, WebRTC, n8n</dd></div>
-          <div><dt>Data engineering and Databricks</dt><dd>Apache Spark, PySpark, Databricks Notebooks, Delta Lake / Delta Tables, MLflow, Jobs and Workflows, data preprocessing, data validation</dd></div>
-          <div><dt>ML infrastructure</dt><dd>vLLM, NVIDIA NIM, AWS SageMaker, Amazon EKS, GPU and inference optimization, LLM routing</dd></div>
-          <div><dt>AI observability</dt><dd>LangSmith tracing and evaluation, Datadog, prompt versioning, P95 latency SLOs</dd></div>
-          <div><dt>Backend and APIs</dt><dd>Python, Java, JavaScript, SQL, FastAPI, Flask, Spring Boot, Django, Node.js, REST APIs, microservices, OAuth2</dd></div>
-          <div><dt>Cloud and DevOps</dt><dd>Azure, AWS, GCP, Docker, Terraform, Terragrunt, CI/CD, Nginx, Azure DevOps, GitHub</dd></div>
-          <div><dt>Databases</dt><dd>PostgreSQL, MongoDB, MySQL, Redis, ChromaDB</dd></div>
-          <div><dt>Exposure</dt><dd>PyTorch, LoRA, PEFT, supervised fine-tuning (SFT), DPO</dd></div>
-        </dl>
+        <ul class="skillmap">
+          <li class="skillmap__item skillmap__item--wide">
+            <svg class="focus__icon" viewBox="0 0 48 48" aria-hidden="true"><rect class="s" x="6" y="8" width="36" height="32" rx="4"/><path class="s" d="M6 18h36M18 18v22M30 18v22M6 29h36"/><path class="a" d="m9.5 23.5 2 2 4-4M33.5 34.5l2 2 4-4"/></svg>
+            <h3>AI/ML and LLM evaluation</h3>
+            <ul class="chips"><li>LLM benchmarking</li><li>Pass@K (Pass@2, Pass@5)</li><li>model comparison</li><li>coding-agent evaluation</li><li>agent trajectory evaluation</li><li>benchmark task design</li><li>Terminal Bench</li><li>automated code verification</li><li>regression testing</li></ul>
+          </li>
+          <li class="skillmap__item">
+            <svg class="focus__icon" viewBox="0 0 48 48" aria-hidden="true"><path class="s" d="M24 24 9 12M24 24l15-12M24 24 9 38M24 24l15 14"/><circle class="a" cx="24" cy="24" r="6"/><circle class="s" cx="9" cy="12" r="3.5"/><circle class="s" cx="39" cy="12" r="3.5"/><circle class="s" cx="9" cy="38" r="3.5"/><circle class="s" cx="39" cy="38" r="3.5"/></svg>
+            <h3>Agentic AI and LLM tooling</h3>
+            <ul class="chips"><li>LangChain</li><li>LangGraph</li><li>Model Context Protocol (MCP)</li><li>multi-agent systems</li><li>enterprise RAG</li><li>Hugging Face Transformers</li><li>Claude Code</li><li>LiveKit</li><li>WebRTC</li><li>n8n</li></ul>
+          </li>
+          <li class="skillmap__item">
+            <svg class="focus__icon" viewBox="0 0 48 48" aria-hidden="true"><ellipse class="s" cx="24" cy="11" rx="15" ry="5"/><path class="s" d="M9 11v26c0 2.8 6.7 5 15 5s15-2.2 15-5V11"/><path class="a" d="M9 24c0 2.8 6.7 5 15 5s15-2.2 15-5"/></svg>
+            <h3>Data engineering and Databricks</h3>
+            <ul class="chips"><li>Apache Spark</li><li>PySpark</li><li>Databricks Notebooks</li><li>Delta Lake / Delta Tables</li><li>MLflow</li><li>Jobs and Workflows</li><li>data preprocessing</li><li>data validation</li></ul>
+          </li>
+          <li class="skillmap__item">
+            <svg class="focus__icon" viewBox="0 0 48 48" aria-hidden="true"><rect class="s" x="12" y="12" width="24" height="24" rx="4"/><rect class="a" x="19" y="19" width="10" height="10" rx="2"/><path class="s" d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6"/></svg>
+            <h3>ML infrastructure</h3>
+            <ul class="chips"><li>vLLM</li><li>NVIDIA NIM</li><li>AWS SageMaker</li><li>Amazon EKS</li><li>GPU and inference optimization</li><li>LLM routing</li></ul>
+          </li>
+          <li class="skillmap__item">
+            <svg class="focus__icon" viewBox="0 0 48 48" aria-hidden="true"><path class="s" d="M4 24s7-13 20-13 20 13 20 13-7 13-20 13S4 24 4 24z"/><circle class="a" cx="24" cy="24" r="6"/></svg>
+            <h3>AI observability</h3>
+            <ul class="chips"><li>LangSmith tracing and evaluation</li><li>Datadog</li><li>prompt versioning</li><li>P95 latency SLOs</li></ul>
+          </li>
+          <li class="skillmap__item">
+            <svg class="focus__icon" viewBox="0 0 48 48" aria-hidden="true"><path class="s" d="m16 14-10 10 10 10M32 14l10 10-10 10"/><path class="a" d="m27 8-6 32"/></svg>
+            <h3>Backend and APIs</h3>
+            <ul class="chips"><li>Python</li><li>Java</li><li>JavaScript</li><li>SQL</li><li>FastAPI</li><li>Flask</li><li>Spring Boot</li><li>Django</li><li>Node.js</li><li>REST APIs</li><li>microservices</li><li>OAuth2</li></ul>
+          </li>
+          <li class="skillmap__item">
+            <svg class="focus__icon" viewBox="0 0 48 48" aria-hidden="true"><path class="s" d="M34 38a9 9 0 0 0 1-17.9A12 12 0 0 0 11.6 19 9.5 9.5 0 0 0 13 38z"/><path class="a" d="M24 34V24M19.5 28.5 24 24l4.500 4.500"/></svg>
+            <h3>Cloud and DevOps</h3>
+            <ul class="chips"><li>Azure</li><li>AWS</li><li>GCP</li><li>Docker</li><li>Terraform</li><li>Terragrunt</li><li>CI/CD</li><li>Nginx</li><li>Azure DevOps</li><li>GitHub</li></ul>
+          </li>
+          <li class="skillmap__item">
+            <svg class="focus__icon" viewBox="0 0 48 48" aria-hidden="true"><rect class="s" x="7" y="8" width="34" height="10" rx="3"/><rect class="s" x="7" y="22" width="34" height="10" rx="3"/><path class="a" d="M13 13h4M13 27h4"/><path class="s" d="M12 36h24"/></svg>
+            <h3>Databases</h3>
+            <ul class="chips"><li>PostgreSQL</li><li>MongoDB</li><li>MySQL</li><li>Redis</li><li>ChromaDB</li></ul>
+          </li>
+          <li class="skillmap__item">
+            <svg class="focus__icon" viewBox="0 0 48 48" aria-hidden="true"><path class="s" d="M24 6v8M24 34v8M6 24h8M34 24h8"/><circle class="a" cx="24" cy="24" r="7"/></svg>
+            <h3>Exposure</h3>
+            <ul class="chips"><li>PyTorch</li><li>LoRA</li><li>PEFT</li><li>supervised fine-tuning (SFT)</li><li>DPO</li></ul>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -263,169 +419,200 @@
     <section class="section" id="projects">
       <div class="wrap">
         <h2 class="section__title">Projects</h2>
-
-        <div class="projects">
-          <article class="project project--lead">
-            <div class="project__art">
-              <svg viewBox="0 0 400 220" role="img" aria-label="Diagram: a repository is containerized, benchmark tasks are generated, and each passes validation gates">
-                <rect class="f" x="24" y="76" width="76" height="68" rx="10"/>
-                <path class="s d" pathLength="1" d="M40 96h44M40 110h30M40 124h38"/>
-                <path class="s d" pathLength="1" d="M100 110h34"/>
-                <rect class="f" x="134" y="64" width="92" height="92" rx="12"/>
-                <rect class="s d" pathLength="1" x="150" y="80" width="60" height="60" rx="6" fill="none"/>
-                <path class="a d" pathLength="1" d="M150 100h60M150 120h60M170 80v60M190 80v60"/>
-                <path class="s d" pathLength="1" d="M226 110h30M256 110c16 0 14-58 30-58M256 110c16 0 14 58 30 58M256 110h30"/>
-                <g class="pop"><rect class="f" x="286" y="38" width="66" height="28" rx="8"/><path class="a" d="M298 52l6 6 12-13"/><path class="s" d="M324 52h18"/></g>
-                <g class="pop"><rect class="f" x="286" y="96" width="66" height="28" rx="8"/><path class="a" d="M298 110l6 6 12-13"/><path class="s" d="M324 110h18"/></g>
-                <g class="pop"><rect class="f" x="286" y="154" width="66" height="28" rx="8"/><path class="a" d="M298 168l6 6 12-13"/><path class="s" d="M324 168h18"/></g>
-              </svg>
+      </div>
+      <div class="projects-pin" id="projects-pin">
+        <div class="projects" id="projects-track">
+          <article class="project">
+            <div class="demo" data-demo="pipe">
+              <p class="demo__title">Run the pipeline</p>
+              <div class="pipe__stages" role="group" aria-label="Pipeline stages">
+                <button type="button" class="node" data-stage="0"><b>1</b>Hygiene</button>
+                <button type="button" class="node" data-stage="1"><b>2</b>Knowledge layer</button>
+                <button type="button" class="node" data-stage="2"><b>3</b>Tasks</button>
+              </div>
+              <div class="pipe__matrix" aria-hidden="true"><span class="pipe__axis">six gates</span><div class="pipe__grid"></div><span class="pipe__axis pipe__axis--x">ten benchmark tasks</span></div>
+              <p class="demo__cap" aria-live="polite">Three stages turn any Python repository into validated benchmark tasks. Select a stage, or run it.</p>
+              <div class="demo__bar"><button type="button" class="demo__btn" data-act="run">Run pipeline</button></div>
             </div>
             <div class="project__text">
               <p class="project__kind">Open source</p>
               <h3><a href="https://github.com/Amanastel/ai-task-benchmark-pipeline" target="_blank" rel="noopener">AI Task Benchmark Pipeline</a></h3>
-              <p>
-                A repo-agnostic pipeline that takes any Python repository and produces a pinned,
-                containerized, tested version of it, a machine-readable knowledge layer, and validated
-                benchmark tasks for AI coding agents. On its target repository it generated 10 benchmark
-                tasks that all pass six validation gates.
-              </p>
-              <p>
-                Its companion, the <a class="link" href="https://github.com/Amanastel/eval-task-sample" target="_blank" rel="noopener">eval task sample</a>,
-                is a single evaluation task with a deterministic, mutation-tested verifier.
-              </p>
+              <p>A repo-agnostic pipeline that takes any Python repository and produces a pinned, containerized, tested version of it, a machine-readable knowledge layer, and validated benchmark tasks for AI coding agents. On its target repository it generated 10 benchmark tasks that all pass six validation gates.</p>
+              <p>Its companion, the <a class="link" href="https://github.com/Amanastel/eval-task-sample" target="_blank" rel="noopener">eval task sample</a>, is a single evaluation task with a deterministic, mutation-tested verifier.</p>
+
               <p class="project__stack">Python, Docker, mutation testing, benchmark task generation, verifiers</p>
             </div>
           </article>
-
           <article class="project">
-            <div class="project__art">
-              <svg viewBox="0 0 400 220" role="img" aria-label="Diagram: a requirements document flows through agents into user stories, test cases, and work items">
-                <rect class="f" x="36" y="56" width="78" height="108" rx="10"/>
-                <path class="s d" pathLength="1" d="M52 80h46M52 96h46M52 112h30M52 128h40M52 144h24"/>
-                <path class="s d" pathLength="1" d="M114 110h40"/>
-                <circle class="f" cx="186" cy="110" r="32"/>
-                <path class="a d" pathLength="1" d="M186 92v36M168 110h36"/>
-                <circle class="a pop" cx="186" cy="92" r="5" fill="none"/><circle class="a pop" cx="186" cy="128" r="5" fill="none"/><circle class="a pop" cx="168" cy="110" r="5" fill="none"/><circle class="a pop" cx="204" cy="110" r="5" fill="none"/>
-                <path class="s d" pathLength="1" d="M218 110h26M244 110c14 0 12-50 26-50M244 110c14 0 12 50 26 50M244 110h26"/>
-                <g class="pop"><rect class="f" x="270" y="46" width="94" height="28" rx="8"/><path class="s" d="M284 60h66"/></g>
-                <g class="pop"><rect class="f" x="270" y="96" width="94" height="28" rx="8"/><path class="s" d="M284 110h48"/></g>
-                <g class="pop"><rect class="f" x="270" y="146" width="94" height="28" rx="8"/><path class="s" d="M284 160h58"/></g>
-              </svg>
+            <div class="demo" data-demo="sdlc">
+              <p class="demo__title">Follow a requirement through the agents</p>
+              <div class="flow">
+                <div class="flow__rail" aria-hidden="true"><span class="flow__packet"></span></div>
+                <div class="flow__nodes" role="group" aria-label="Workflow steps">
+                  <button type="button" class="node" data-step="0">Requirement<small>RAG over documents</small></button>
+                  <button type="button" class="node" data-step="1">Analysis agent<small>requirement analysis</small></button>
+                  <button type="button" class="node" data-step="2">Story agent<small>user stories</small></button>
+                  <button type="button" class="node" data-step="3">Test agent<small>manual test cases</small></button>
+                  <button type="button" class="node" data-step="4">Azure DevOps<small>work items, over MCP</small></button>
+                </div>
+              </div>
+              <ul class="flow__out" aria-hidden="true"><li>Analysis</li><li>User stories</li><li>Test cases</li><li>Work items</li></ul>
+              <p class="demo__cap" aria-live="polite">Each step is an agent with its own job. Select one to see what it does, or run the workflow.</p>
+              <div class="demo__bar"><button type="button" class="demo__btn" data-act="run">Run workflow</button></div>
             </div>
             <div class="project__text">
               <p class="project__kind">R Systems</p>
               <h3>AI-Powered SDLC Assistant Platform</h3>
-              <p>
-                Enterprise AI platform that automates the software development life cycle: requirement
-                analysis, user story generation, test case creation, and Azure DevOps work item creation,
-                through a multi-agent architecture with MCP integrations and enterprise RAG. Reduced manual
-                engineering effort by 65%.
-              </p>
+              <p>Enterprise AI platform that automates the software development life cycle: requirement analysis, user story generation, test case creation, and Azure DevOps work item creation, through a multi-agent architecture with MCP integrations and enterprise RAG. Reduced manual engineering effort by 65%.</p>
+
               <p class="project__stack">Python, FastAPI, LangChain, LangGraph, MCP, OpenAI, PostgreSQL, Redis</p>
             </div>
           </article>
-
           <article class="project">
-            <div class="project__art">
-              <svg viewBox="0 0 400 220" role="img" aria-label="Diagram: documents are retrieved with sources and every step is traced">
-                <g class="pop"><rect class="f" x="40" y="44" width="56" height="70" rx="8"/><path class="s" d="M52 62h32M52 76h32M52 90h20"/></g>
-                <g class="pop"><rect class="f" x="62" y="106" width="56" height="70" rx="8"/><path class="s" d="M74 124h32M74 138h32M74 152h20"/></g>
-                <path class="s d" pathLength="1" d="M118 110h44"/>
-                <circle class="f" cx="196" cy="110" r="34"/>
-                <circle class="a d" pathLength="1" cx="192" cy="106" r="13" fill="none"/>
-                <path class="a d" pathLength="1" d="M201 116l12 12"/>
-                <path class="s d" pathLength="1" d="M230 110h34"/>
-                <rect class="f" x="264" y="58" width="100" height="104" rx="10"/>
-                <path class="s d" pathLength="1" d="M280 80h68M280 96h68M280 112h44"/>
-                <path class="a d" pathLength="1" d="M280 136h14M300 136h14M320 136h14"/>
-              </svg>
+            <div class="demo" data-demo="rag">
+              <p class="demo__title">Ask the document store</p>
+              <div class="rag">
+                <div class="rag__docs" aria-hidden="true"></div>
+                <div class="rag__answer" aria-hidden="true">
+                  <span class="rag__label">Answer, grounded in its sources</span>
+                  <i></i><i></i><i class="short"></i>
+                  <div class="rag__cites"></div>
+                </div>
+              </div>
+              <ol class="rag__trace"><li>Retrieve</li><li>Ground</li><li>Validate</li><li>Trace in LangSmith</li></ol>
+              <p class="demo__cap" aria-live="polite">Choose how many sources to retrieve, then ask. The documents shown are placeholders.</p>
+              <div class="demo__bar">
+                <div class="seg" role="group" aria-label="Sources to retrieve"><button type="button" data-k="2">2 sources</button><button type="button" data-k="3" class="is-on">3 sources</button><button type="button" data-k="4">4 sources</button></div>
+                <button type="button" class="demo__btn" data-act="run">Ask</button>
+              </div>
             </div>
             <div class="project__text">
               <p class="project__kind">R Systems</p>
               <h3>Enterprise RAG, MCP API and AI Governance Suite (BFSI)</h3>
-              <p>
-                Enterprise RAG solution for BFSI use cases covering document ingestion, source-grounded
-                retrieval, and context-aware responses. MCP APIs connect enterprise systems and AI agents,
-                with LangSmith tracing, validation checks, and automated evaluations for consistency and
-                auditability.
-              </p>
+              <p>Enterprise RAG solution for BFSI use cases covering document ingestion, source-grounded retrieval, and context-aware responses. MCP APIs connect enterprise systems and AI agents, with LangSmith tracing, validation checks, and automated evaluations for consistency and auditability.</p>
+
               <p class="project__stack">Python, RAG, MCP, LangSmith, vector search, semantic retrieval</p>
             </div>
           </article>
-
           <article class="project">
-            <div class="project__art">
-              <svg viewBox="0 0 400 220" role="img" aria-label="Diagram: a supervisor agent routes work to specialized agents, one of them handling voice">
-                <circle class="f" cx="200" cy="58" r="26"/>
-                <circle class="a d" pathLength="1" cx="200" cy="58" r="10" fill="none"/>
-                <path class="s d" pathLength="1" d="M200 84v22M200 106H96v24M200 106h104v24M200 106v24"/>
-                <g class="pop"><rect class="f" x="60" y="130" width="72" height="46" rx="10"/><path class="s" d="M76 153h40"/></g>
-                <g class="pop"><rect class="f" x="164" y="130" width="72" height="46" rx="10"/><path class="a wave" d="M176 153h6l4-10 6 20 6-26 6 22 4-6h12"/></g>
-                <g class="pop"><rect class="f" x="268" y="130" width="72" height="46" rx="10"/><path class="s" d="M284 153h40"/></g>
-              </svg>
+            <div class="demo" data-demo="sup">
+              <p class="demo__title">Send the supervisor a request</p>
+              <div class="sup">
+                <svg class="sup__wires" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true">
+                  <path data-w="0" d="M150 0 C150 50 50 40 50 90"/><path data-w="1" d="M150 0 L150 90"/><path data-w="2" d="M150 0 C150 50 250 40 250 90"/>
+                </svg>
+                <div class="sup__top"><span class="node node--static is-on">Supervisor agent</span></div>
+                <div class="sup__workers">
+                  <div class="node node--static" data-worker="0">Knowledge agent<small>RAG over ChromaDB</small></div>
+                  <div class="node node--static" data-worker="1">Voice agent<small>LiveKit, WebRTC, ElevenLabs</small><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+                  <div class="node node--static" data-worker="2">Workflow agent<small>SharePoint, Calendar, Email</small></div>
+                </div>
+              </div>
+              <p class="demo__cap" aria-live="polite">The supervisor classifies each request and hands it to one specialist. Pick a request.</p>
+              <div class="demo__bar demo__bar--wrap">
+                <button type="button" class="demo__btn" data-req="0">Answer from documents</button>
+                <button type="button" class="demo__btn" data-req="1">Talk by voice</button>
+                <button type="button" class="demo__btn" data-req="2">Automate a task</button>
+              </div>
             </div>
             <div class="project__text">
               <p class="project__kind">Codewinglet</p>
               <h3>Enterprise AI Agent Platform</h3>
-              <p>
-                Production-scale platform where users create, deploy, and manage custom AI agents from
-                natural language: Supervisor Agent orchestration, real-time Voice AI, RAG over ChromaDB,
-                and asynchronous processing on Azure Service Bus. Voice latency down 40%, workflow
-                throughput up 45%.
-              </p>
+              <p>Production-scale platform where users create, deploy, and manage custom AI agents from natural language: Supervisor Agent orchestration, real-time Voice AI, RAG over ChromaDB, and asynchronous processing on Azure Service Bus. Voice latency down 40%, workflow throughput up 45%.</p>
+
               <p class="project__stack">LangChain, LangGraph, ChromaDB, LiveKit, WebRTC, ElevenLabs, MongoDB</p>
             </div>
           </article>
-
           <article class="project">
-            <div class="project__art">
-              <svg viewBox="0 0 400 220" role="img" aria-label="Diagram: a calendar week with scheduled events and a travel route between two of them">
-                <rect class="f" x="60" y="40" width="280" height="140" rx="12"/>
-                <path class="s d" pathLength="1" d="M60 72h280M130 72v108M200 72v108M270 72v108"/>
-                <g class="pop"><rect class="s" x="72" y="86" width="46" height="26" rx="6" fill="none"/></g>
-                <g class="pop"><rect class="a" x="142" y="124" width="46" height="38" rx="6" fill="none"/></g>
-                <g class="pop"><rect class="s" x="212" y="92" width="46" height="22" rx="6" fill="none"/></g>
-                <g class="pop"><rect class="a" x="282" y="100" width="46" height="34" rx="6" fill="none"/></g>
-                <path class="a route" d="M188 143c40 0 40-26 94-26"/>
-                <path class="s" d="M76 56h20M146 56h20M216 56h20M286 56h20"/>
-              </svg>
+            <div class="demo" data-demo="cal">
+              <p class="demo__title">Schedule a meeting across town</p>
+              <div class="cal">
+                <div class="cal__hours" aria-hidden="true"><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span></div>
+                <div class="cal__track" aria-hidden="true">
+                  <span class="cal__ev" data-ev="a" style="--s:1;--d:1">Meeting A<small>site 1</small></span>
+                  <span class="cal__ev cal__ev--travel" data-ev="t">travel</span>
+                  <span class="cal__ev cal__ev--new" data-ev="c">New meeting<small>site 2</small></span>
+                  <span class="cal__ev" data-ev="b" style="--s:5;--d:1">Meeting B<small>site 2</small></span>
+                </div>
+              </div>
+              <p class="demo__cap" aria-live="polite">Meeting A ends at 11:00 at site 1. Ask for a new meeting at site 2 straight after it. Times and sites are placeholders.</p>
+              <div class="demo__bar">
+                <div class="seg" role="group" aria-label="Travel time between sites"><button type="button" data-t="15">15 min away</button><button type="button" data-t="30" class="is-on">30 min away</button><button type="button" data-t="45">45 min away</button></div>
+                <button type="button" class="demo__btn" data-act="run">Schedule at 11:00</button>
+              </div>
             </div>
             <div class="project__text">
               <p class="project__kind">BXKG – Kiroku Notes</p>
               <h3>AI Scheduling Platform</h3>
-              <p>
-                AI-first scheduling platform with supervisor-worker agents handling calendar and event
-                management, with travel-aware planning through Google Maps and location intelligence across
-                200+ automated workflows. Manual scheduling conflicts down 60%.
-              </p>
+              <p>AI-first scheduling platform with supervisor-worker agents handling calendar and event management, with travel-aware planning through Google Maps and location intelligence across 200+ automated workflows. Manual scheduling conflicts down 60%.</p>
+
               <p class="project__stack">FastAPI, LangChain, LangGraph, Google Maps, Calendar APIs</p>
             </div>
           </article>
-
           <article class="project">
-            <div class="project__art">
-              <svg viewBox="0 0 400 220" role="img" aria-label="Diagram: meeting audio becomes a summary and then a CRM update">
-                <rect class="f" x="36" y="74" width="92" height="72" rx="12"/>
-                <path class="a wave" d="M50 110h8l5-14 7 28 7-36 7 30 6-12 5 4h10"/>
-                <path class="s d" pathLength="1" d="M128 110h34"/>
-                <rect class="f" x="162" y="56" width="92" height="108" rx="10"/>
-                <path class="s d" pathLength="1" d="M178 78h60M178 94h60M178 110h40"/>
-                <path class="a d" pathLength="1" d="M178 134l5 5 9-10M200 134h38"/>
-                <path class="s d" pathLength="1" d="M254 110h34"/>
-                <g class="pop"><rect class="f" x="288" y="70" width="76" height="80" rx="10"/><circle class="s" cx="326" cy="98" r="10" fill="none"/><path class="s" d="M308 132c2-12 10-16 18-16s16 4 18 16"/></g>
-              </svg>
+            <div class="demo" data-demo="meet">
+              <p class="demo__title">Play a meeting through the assistant</p>
+              <div class="meet">
+                <div class="meet__wave" aria-hidden="true"></div>
+                <ol class="meet__steps"><li>Transcribe</li><li>Summarize</li><li>Follow-ups</li><li>CRM update</li></ol>
+                <div class="meet__tabs" role="tablist" aria-label="Outputs">
+                  <button type="button" role="tab" aria-selected="true" data-tab="0">Summary</button>
+                  <button type="button" role="tab" aria-selected="false" data-tab="1">Follow-ups</button>
+                  <button type="button" role="tab" aria-selected="false" data-tab="2">CRM update</button>
+                </div>
+                <div class="meet__panel" role="tabpanel"><span class="meet__dest"></span><i></i><i></i><i class="short"></i></div>
+              </div>
+              <p class="demo__cap" aria-live="polite">Press play, then open each output to see where it is sent.</p>
+              <div class="demo__bar"><button type="button" class="demo__btn" data-act="run">Play meeting</button><span class="demo__note">Models: GPT, Mistral, Llama</span></div>
             </div>
             <div class="project__text">
               <p class="project__kind">Getaligned</p>
               <h3>AI Meeting Assistant</h3>
-              <p>
-                Built from scratch as sole backend engineer: an assistant that transcribes meetings, writes
-                summaries and follow-ups, handles objections, and updates CRMs automatically, with agents
-                integrating Slack, Jira, Gmail, Zoom, and Microsoft Teams. Post-meeting engagement up 60%.
-              </p>
+              <p>Built from scratch as sole backend engineer: an assistant that transcribes meetings, writes summaries and follow-ups, handles objections, and updates CRMs automatically, with agents integrating Slack, Jira, Gmail, Zoom, and Microsoft Teams. Post-meeting engagement up 60%.</p>
+
               <p class="project__stack">Spring Boot, GPT, Mistral, Llama, AWS, GCP</p>
             </div>
           </article>
+        </div>
+        <div class="projects-bar" aria-hidden="true"><span id="projects-bar"></span></div>
+      </div>
+    </section>
+
+    <!-- ======= On GitHub ======= -->
+    <section class="section" id="github">
+      <div class="wrap github">
+        <h2 class="section__title">On GitHub</h2>
+        <div class="github__copy">
+          <p class="about__lead">Most of my client work is private. The public repositories show how I build.</p>
+          <p>Four kinds of work are worth opening: agent builds, MCP servers, backend services, and evaluation tooling. The terminal is live: type a topic, or tap one, to list its repositories.</p>
+          <a href="https://github.com/Amanastel" class="btn btn--ghost" target="_blank" rel="noopener" data-magnetic>Open my GitHub</a>
+        </div>
+        <div class="term" id="term">
+          <div class="term__bar"><span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term__title mono">amanastel — zsh</span></div>
+          <div class="term__body mono" id="term-body" data-lenis-prevent>
+            <p class="term__line term__comment"># what to look for</p>
+            <p class="term__line"><span class="term__prompt">$</span> gh repo list amanastel --topic</p>
+            <ul class="term__list">
+              <li class="term__line"><button type="button" data-cmd="agents"><span class="term__dir">agents/</span><span>LangGraph and LangChain agent builds</span></button></li>
+              <li class="term__line"><button type="button" data-cmd="mcp"><span class="term__dir">mcp/</span><span>MCP servers and tool integrations</span></button></li>
+              <li class="term__line"><button type="button" data-cmd="backend"><span class="term__dir">backend/</span><span>Spring Boot and FastAPI services</span></button></li>
+              <li class="term__line"><button type="button" data-cmd="eval"><span class="term__dir">eval/</span><span>benchmark tasks and evaluation scripts</span></button></li>
+            </ul>
+            <div class="term__out" id="term-out" aria-live="polite"></div>
+            <form class="term__form term__line" id="term-form" autocomplete="off">
+              <label class="term__prompt" for="term-input" aria-label="Command">$</label>
+              <input class="term__input mono" id="term-input" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="type a topic or help" aria-describedby="term-hint" />
+            </form>
+          </div>
+          <div class="term__keys" id="term-keys">
+            <span class="term__hint" id="term-hint">Try a command:</span>
+            <button type="button" data-cmd="agents">agents</button>
+            <button type="button" data-cmd="mcp">mcp</button>
+            <button type="button" data-cmd="backend">backend</button>
+            <button type="button" data-cmd="eval">eval</button>
+            <button type="button" data-cmd="whoami">whoami</button>
+            <button type="button" data-cmd="help">help</button>
+          </div>
         </div>
       </div>
     </section>
@@ -449,7 +636,7 @@
           I'm open to roles, collaborations, and good technical conversations about LLM evaluation,
           AI platforms, and agentic systems.
         </p>
-        <a href="mailto:amankumar.ak0012@gmail.com" class="contact__mail">amankumar.ak0012@gmail.com</a>
+        <a href="mailto:amankumar.ak0012@gmail.com" class="contact__mail" data-magnetic>amankumar.ak0012@gmail.com</a>
         <ul class="contact__links">
           <li><a class="link" href="https://github.com/Amanastel" target="_blank" rel="noopener">GitHub</a></li>
           <li><a class="link" href="https://www.linkedin.com/in/amanastel/" target="_blank" rel="noopener">LinkedIn</a></li>
@@ -463,6 +650,9 @@
     <p>Designed and built by Aman Kumar. © <span id="year"></span></p>
   </footer>
 
-  <script src="assets/js/portfolio.js?v=10"></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/portfolio.js?v=13" defer></script>
 </body>
 </html>
