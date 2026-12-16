@@ -11,7 +11,8 @@ Personal portfolio of **Aman Kumar**, AI/ML Engineer — LLM evaluation and benc
 - Lenis smooth scrolling on desktop
 - An interactive demo for every project: run the benchmark pipeline, follow a requirement through the SDLC agents, query the RAG store, route requests through the supervisor, re-plan a meeting around travel time, and play a meeting through the assistant
 - A simulated Pass@5 evaluation run with a documented-results view, and a live terminal for browsing repositories by topic
-- Custom SVG icons and project diagrams that draw themselves
+- The 3D scene responds to touch and mouse: tap or click to send a signal through it, drag to turn it. On phones and tablets each formation gets its own stage
+- Custom SVG icons that draw themselves, and focus cards that open to show where the work was done
 - Self-hosted fonts and libraries: the page makes no third-party requests
 - Responsive, keyboard accessible, and fully readable with reduced motion or without WebGL
 

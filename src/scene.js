@@ -172,7 +172,7 @@ const VERT = `
 attribute vec3 p1; attribute vec3 p2; attribute vec3 p3; attribute vec3 p4;
 attribute vec3 dirA; attribute vec3 dirB; attribute vec3 color; attribute vec3 colorC;
 attribute float aSize; attribute float aSeed;
-uniform float uW[5]; uniform float uTime; uniform float uSize; uniform float uScatter;
+uniform float uW[5]; uniform float uTime; uniform float uSize; uniform float uScatter; uniform float uPulse;
 varying vec3 vColor; varying float vFade;
 void main() {
   float fa = fract(uTime * 0.11 + aSeed) - 0.5;
@@ -186,9 +186,12 @@ void main() {
   p += vec3(sin(n * 3.0 + uTime * 0.6), cos(n * 5.0 + uTime * 0.5), sin(n * 7.0)) * (0.035 + uScatter * 0.55);
   vColor = mix(color, colorC, uW[2]);
   float pulse = 0.75 + 0.25 * sin(uTime * 1.6 + aSeed * 40.0);
+  // a signal sent by the visitor: a shell that expands outward from the centre
+  float ring = exp(-pow((length(p) - uPulse * 5.0) * 2.4, 2.0)) * (1.0 - uPulse) * step(0.001, uPulse);
+  p += normalize(p + 0.0001) * ring * 0.22;
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
-  vFade = smoothstep(16.0, 6.0, -mv.z) * pulse;
-  gl_PointSize = aSize * uSize * (9.0 / -mv.z);
+  vFade = smoothstep(16.0, 6.0, -mv.z) * pulse * (1.0 + ring * 2.5);
+  gl_PointSize = aSize * uSize * (9.0 / -mv.z) * (1.0 + ring * 1.6);
   gl_Position = projectionMatrix * mv;
 }`;
 
@@ -221,7 +224,7 @@ export function initScene(canvas, opts) {
   const geo = build(mobile ? 2200 : 5200);
   const uniforms = {
     uW: { value: [1, 0, 0, 0, 0] }, uTime: { value: 0 }, uSize: { value: 5.2 * dpr },
-    uAlpha: { value: 0 }, uScatter: { value: 0 },
+    uAlpha: { value: 0 }, uScatter: { value: 0 }, uPulse: { value: 0 },
   };
   const points = new Points(geo.points, new ShaderMaterial({
     uniforms, vertexShader: VERT, fragmentShader: FRAG,
@@ -250,6 +253,7 @@ export function initScene(canvas, opts) {
   const target = { stage: 0, x: 0, y: 0, scale: 1, alpha: 1, tilt: 0 };
   const cur = { stage: 0, x: 0, y: 0, scale: 1, alpha: 0, tilt: 0 };
   const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
+  const user = { rot: 0, vel: 0, held: false, pulse: 0 };   // drag-to-turn and tap-to-pulse
   if (!mobile) window.addEventListener("pointermove", (e) => {
     mouse.x = e.clientX / w - 0.5; mouse.y = e.clientY / h - 0.5;
   }, { passive: true });
@@ -268,6 +272,9 @@ export function initScene(canvas, opts) {
     const wts = uniforms.uW.value;
     for (let i = 0; i < STAGES; i++) wts[i] = Math.max(0, 1 - Math.abs(cur.stage - i));
     uniforms.uTime.value = time;
+    if (user.pulse > 0) { user.pulse += dt / 1.5; if (user.pulse >= 1) user.pulse = 0; }
+    uniforms.uPulse.value = user.pulse;
+    if (!user.held) { user.rot += user.vel * dt; user.vel *= Math.pow(0.05, dt); user.rot *= Math.pow(0.35, dt); }
     uniforms.uAlpha.value = cur.alpha;
     lineMat.opacity = wts[0] * 0.22 * cur.alpha;
     const solid = (v) => Math.max(0, v * 2 - 1);   // lines appear only once a formation has mostly settled
@@ -284,7 +291,8 @@ export function initScene(canvas, opts) {
     if (settle > 0.02) group.rotation.y += (Math.round(group.rotation.y / TAU) * TAU - group.rotation.y) * settle * 0.09;
     group.rotation.x = cur.tilt + mouse.sy * 0.25;
     group.rotation.z = -mouse.sx * 0.06;
-    points.rotation.y = lines.rotation.y = linesB.rotation.y = linesC.rotation.y = mouse.sx * 0.5;
+    points.rotation.y = lines.rotation.y = linesB.rotation.y = linesC.rotation.y = mouse.sx * 0.5 + user.rot;
+    if (cur.alpha < 0.012 && target.alpha < 0.012) return;   // nothing visible: skip the draw
     renderer.render(scene, camera);
   }
   function start() { if (!running) { running = true; last = performance.now(); raf = requestAnimationFrame(frame); } }
@@ -292,7 +300,12 @@ export function initScene(canvas, opts) {
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
   raf = requestAnimationFrame(frame);
 
-  return { target, start, stop };
+  return {
+    target, start, stop,
+    pulse() { user.pulse = 0.0001; },
+    hold(on) { user.held = on; if (on) user.vel = 0; },
+    drag(dx) { const d = (dx / Math.max(1, w)) * 5; user.rot += d; user.vel = d * 40; },
+  };
 }
 
 window.PortfolioScene = { initScene };

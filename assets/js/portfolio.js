@@ -25,6 +25,7 @@
   var lenis = null;
   if (animate) {
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });   // the address bar showing or hiding must not re-run layouts
     if (window.Lenis && finePointer) {
       lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1 });
       lenis.on("scroll", ScrollTrigger.update);
@@ -459,7 +460,7 @@
 
   /* ---------- per-scroll bookkeeping (works with or without GSAP) ---------- */
   var timeline = $("#timeline"), jobs = timeline ? $$(".job", timeline) : [];
-  var progressBar = $("#progress");
+  var progressBar = $("#progress"), sceneChip = $("#scene-caption"), footerEl = $(".footer");
   var captionText = $("#scene-caption-text");
   var CAPTIONS = ["Agent graph", "Neural network", "Pass@5 matrix", "Data flow", "Embedding space"];
   var scene = null, stageAnchors = [], heroStage = $("#hero-stage");
@@ -476,8 +477,21 @@
       { x: m ? 0 : 0.52, y: m ? 0.1 : 0, scale: m ? 0.5 : 0.72, alpha: m ? 0.28 : 0.9, tilt: 0.2 },
     ][i];
   }
+  var sceneStops = {};
+  $$("[data-scene-stop]").forEach(function (el) { sceneStops[el.getAttribute("data-scene-stop")] = el; });
+  function stopVisible(el) { return el && el.offsetHeight > 0; }
+  function layoutFor(i) {
+    if (i === 0) return heroLayout();
+    var el = sceneStops[i];
+    if (stopVisible(el)) {
+      var r = el.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight, room = r.height - 122;
+      return { x: 0, y: -(((r.top + room / 2) / vh) * 2 - 1), scale: (Math.min(r.width, room) / vh) * (i === 2 ? 1.08 : 0.9), alpha: 1, tilt: i === 2 ? -0.12 : 0.15 };
+    }
+    return stageLayout(i);
+  }
   function heroLayout() {
     var r = heroStage.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
+    if (isMobile) r = { left: r.left, top: r.top, width: r.width, height: r.height - 52 };
     return {
       x: ((r.left + r.width / 2) / vw) * 2 - 1,
       y: -(((r.top + r.height / 2) / vh) * 2 - 1),
@@ -490,7 +504,11 @@
     stageAnchors = [["#home", 0, 1], ["#focus", 1, 1], ["#about", 1, 0.55], ["#evaluation", 2, 1], ["#experience", 3, 1], ["#github", 3, 1], ["#contact", 4, 1]]
       .map(function (p) {
         var el = $(p[0]); if (!el) return null;
-        var r = el.getBoundingClientRect();
+        var r = el.getBoundingClientRect(), stop = $("[data-scene-stop]", el);
+        if (stopVisible(stop) && +stop.getAttribute("data-scene-stop") === p[1]) {   // settle the formation on its own stage
+          var sr = stop.getBoundingClientRect();
+          return { y: sr.top + window.scrollY + sr.height * 0.5, stage: p[1], dim: 1 };
+        }
         return { y: r.top + window.scrollY + Math.min(r.height, vh) * 0.5, stage: p[1], dim: p[2] };
       }).filter(Boolean);
     stageAnchors[0].y = vh * 0.5;
@@ -524,6 +542,9 @@
     linkSections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top + y <= probe) current = i; });
     links.forEach(function (a, i) { a.classList.toggle("is-active", i === current); });
 
+    var chipEl = sceneChip, foot = footerEl;
+    if (chipEl && foot) chipEl.classList.toggle("is-away", foot.getBoundingClientRect().top < vh - 20);
+
     if (timeline) {
       var rect = timeline.getBoundingClientRect(), mid = vh * 0.55;
       timeline.style.setProperty("--progress", Math.min(1, Math.max(0, (mid - rect.top) / rect.height)).toFixed(4));
@@ -532,7 +553,7 @@
 
     if (scene) {
       var s = stageAt(y + vh * 0.5), lo = Math.floor(s), hi = Math.min(4, lo + 1), t = s - lo;
-      var A = lo === 0 ? heroLayout() : stageLayout(lo), B = hi === 0 ? heroLayout() : stageLayout(hi);
+      var A = layoutFor(lo), B = layoutFor(hi);
       var T = scene.target;
       T.stage = s; T.x = mix(A.x, B.x, t); T.y = mix(A.y, B.y, t);
       T.scale = mix(A.scale, B.scale, t); T.alpha = mix(A.alpha, B.alpha, t) * sceneDim; T.tilt = mix(A.tilt, B.tilt, t);
@@ -545,6 +566,57 @@
   window.addEventListener("scroll", requestScroll, { passive: true });
   window.addEventListener("resize", function () { measureAnchors(); requestScroll(); });
 
+  /* ---------- touch and pointer control of the 3D scene ---------- */
+  function sendPulse(source) {
+    if (!scene) return;
+    scene.pulse();
+    var chip = $("#scene-caption");
+    if (chip) { chip.classList.remove("is-fired"); void chip.offsetWidth; chip.classList.add("is-fired"); }
+    if (source && animate) gsap.fromTo(source, { scale: 0.94 }, { scale: 1, duration: 0.5, ease: "elastic.out(1, 0.5)", clearProps: "scale" });
+  }
+  $$("[data-scene-pulse], #scene-caption").forEach(function (b) {
+    b.addEventListener("click", function (e) { e.stopPropagation(); sendPulse(b); });
+  });
+  $$("[data-scene-touch]").forEach(function (el) {
+    var down = false, moved = 0, lastX = 0, startY = 0;
+    el.addEventListener("pointerdown", function (e) {
+      if (!scene || e.target.closest("button, a")) return;
+      down = true; moved = 0; lastX = e.clientX; startY = e.clientY; scene.hold(true); el.classList.add("is-dragging");
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!down) return;
+      var dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx);
+      scene.drag(dx);
+    }, { passive: true });
+    function end(e) {
+      if (!down) return;
+      down = false; scene.hold(false); el.classList.remove("is-dragging");
+      if (moved < 6 && Math.abs((e.clientY || startY) - startY) < 8) sendPulse(null);   // a tap, not a drag or a scroll
+    }
+    window.addEventListener("pointerup", end);
+    window.addEventListener("pointercancel", function () { if (down) { down = false; scene.hold(false); el.classList.remove("is-dragging"); } });
+  });
+
+  /* ---------- focus cards: where the work was done ---------- */
+  $$(".focus__more").forEach(function (btn) {
+    var panel = document.getElementById(btn.getAttribute("aria-controls"));
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(open));
+      panel.hidden = !open;
+      if (open && animate) gsap.from(panel, { opacity: 0, y: -8, duration: 0.4, ease: "power3.out" });
+      if (hasGsap) ScrollTrigger.refresh();
+    });
+  });
+
+  /* ---------- footer: local time where I work ---------- */
+  var footTime = $("#footer-time");
+  if (footTime && window.Intl) {
+    var fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" });
+    var tick = function () { footTime.textContent = fmt.format(new Date()) + " local time"; };
+    tick(); setInterval(tick, 30000);
+  }
+
   /* ---------- 3D scene: loaded after first paint ---------- */
   function loadScene() {
     var canvas = $("#scene");
@@ -552,12 +624,13 @@
     var probeCanvas = document.createElement("canvas");
     if (!(probeCanvas.getContext("webgl2") || probeCanvas.getContext("webgl"))) return;
     var s = document.createElement("script");
-    s.src = "assets/js/scene.min.js?v=11"; s.async = true;
+    s.src = "assets/js/scene.min.js?v=16"; s.async = true;
     s.onload = function () {
       if (!window.PortfolioScene) return;
       scene = window.PortfolioScene.initScene(canvas, { mobile: isMobile || !finePointer });
       if (!scene) return;
       root.classList.add("has-webgl");
+      if (hasGsap) ScrollTrigger.refresh();     // the small-screen stages now take up space
       measureAnchors(); onScroll();
     };
     document.head.appendChild(s);
@@ -596,7 +669,9 @@
     });
 
     // hero scrolls away with depth
-    gsap.to(".hero__copy", { yPercent: -12, opacity: 0.25, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    gsap.matchMedia().add("(min-width: 961px)", function () {
+      gsap.to(".hero__copy", { yPercent: -12, opacity: 0.25, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    });
     gsap.to(".backdrop__glow--a", { yPercent: 40, xPercent: -18, ease: "none", scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 1 } });
     gsap.to(".backdrop__glow--b", { yPercent: -55, xPercent: 30, ease: "none", scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 1 } });
     gsap.to(".backdrop__grid", { backgroundPositionY: "-240px", ease: "none", scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 1 } });
@@ -686,6 +761,8 @@
     // education and contact
     gsap.from(".spec--edu > div", { opacity: 0, y: 24, stagger: 0.1, scrollTrigger: { trigger: ".spec--edu", start: "top 88%", once: true } });
     gsap.from(".contact__text, .contact__mail, .contact__links li", { opacity: 0, y: 26, stagger: 0.09, scrollTrigger: { trigger: ".contact__text", start: "top 88%", once: true } });
+
+    gsap.from(".footer__brand > *, .footer__col, .footer__base", { opacity: 0, y: 24, duration: 0.9, stagger: 0.08, scrollTrigger: { trigger: ".footer", start: "top 92%", once: true } });
 
     ScrollTrigger.addEventListener("refresh", function () { measureAnchors(); onScroll(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });

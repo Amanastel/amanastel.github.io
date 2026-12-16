@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" href="assets/img/favicon.png" />
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/portfolio.css?v=15" />
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=16" />
   <script>
     // hide animated blocks until the choreography starts; never leave them hidden if scripts fail
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -33,7 +33,7 @@
     <canvas class="backdrop__canvas" id="scene"></canvas>
     <div class="backdrop__vignette"></div>
   </div>
-  <p class="scene-caption" id="scene-caption" aria-hidden="true"><span class="scene-caption__dot"></span><span id="scene-caption-text">Agent graph</span></p>
+  <button type="button" class="scene-caption" id="scene-caption" aria-label="Send a signal through the 3D scene"><span class="scene-caption__dot"></span><span id="scene-caption-text">Agent graph</span><span class="scene-caption__act">Send signal</span></button>
   <div class="progress" id="progress" aria-hidden="true"></div>
 
   <header class="site-header" id="header">
@@ -73,7 +73,7 @@
           <p class="hero__status"><span class="pulse" aria-hidden="true"></span>Available for AI engineering work</p>
         </div>
 
-        <div class="hero__stage" id="hero-stage">
+        <div class="hero__stage" id="hero-stage" data-scene-touch>
           <div class="hero__core" id="hero-core">
             <img src="assets/img/profile-hero.jpg" alt="Portrait of Aman Kumar" width="520" height="520" fetchpriority="high" decoding="async" />
           </div>
@@ -88,6 +88,10 @@
             <li><span class="key key--bone"></span>Specialist agents</li>
             <li><span class="key key--blue"></span>Messages in flight</li>
           </ul>
+          <button type="button" class="hero__pulse" data-scene-pulse>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M6.5 6.5a7.8 7.8 0 0 0 0 11M17.5 6.5a7.8 7.8 0 0 1 0 11"/></svg>
+            Send a task<span class="hero__pulse-hint">drag the graph to turn it</span>
+          </button>
         </div>
       </div>
 
@@ -103,36 +107,52 @@
     <section class="section" id="focus">
       <div class="wrap">
         <h2 class="section__title">What I work on</h2>
+        <div class="scene-stop" data-scene-stop="1" data-scene-touch>
+          <p class="scene-stop__label"><strong>Neural network</strong>The same particles, rearranged into layers. Drag to turn it.</p>
+          <button type="button" class="scene-stop__btn" data-scene-pulse>Send a signal</button>
+        </div>
         <ul class="focus">
           <li class="focus__item">
             <svg class="focus__icon" viewBox="0 0 48 48" aria-hidden="true"><path class="s" d="M24 24 9 12M24 24l15-12M24 24 9 38M24 24l15 14"/><circle class="a" cx="24" cy="24" r="6"/><circle class="s" cx="9" cy="12" r="3.5"/><circle class="s" cx="39" cy="12" r="3.5"/><circle class="s" cx="9" cy="38" r="3.5"/><circle class="s" cx="39" cy="38" r="3.5"/></svg>
             <h3>AI agents and multi-agent systems</h3>
             <p>Supervisor-worker orchestration with LangChain and LangGraph, custom agents for VS Code, Cursor, Claude Code, and IntelliJ IDEA, and tool integrations over MCP.</p>
+            <button type="button" class="focus__more" aria-expanded="false" aria-controls="focus-where-0">Where I did this<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <p class="focus__where" id="focus-where-0" hidden>R Systems, Codewinglet, BXKG – Kiroku Notes, and Getaligned. <a class="link" href="#experience">See experience</a></p>
           </li>
           <li class="focus__item">
             <svg class="focus__icon" viewBox="0 0 48 48" aria-hidden="true"><rect class="s" x="6" y="8" width="36" height="32" rx="4"/><path class="s" d="M6 18h36M18 18v22M30 18v22M6 29h36"/><path class="a" d="m9.5 23.5 2 2 4-4M33.5 34.5l2 2 4-4"/></svg>
             <h3>LLM engineering and evaluation</h3>
             <p>Model comparison across GPT, Claude, and Qwen, evaluation scripts, automated validation checks, and regression tests for agent outputs.</p>
+            <button type="button" class="focus__more" aria-expanded="false" aria-controls="focus-where-1">Where I did this<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <p class="focus__where" id="focus-where-1" hidden>R Systems and Handshake AI. <a class="link" href="#experience">See experience</a></p>
           </li>
           <li class="focus__item">
             <svg class="focus__icon" viewBox="0 0 48 48" aria-hidden="true"><path class="s" d="M8 6h14l6 6v16H8zM22 6v6h6"/><path class="s" d="M12 18h10M12 23h8"/><circle class="a" cx="31" cy="31" r="7"/><path class="a" d="m36 36 6 6"/></svg>
             <h3>RAG and MCP</h3>
             <p>Enterprise RAG with multi-format ingestion, vector search, and source-grounded retrieval, plus MCP servers and API integrations that connect agents to enterprise systems.</p>
+            <button type="button" class="focus__more" aria-expanded="false" aria-controls="focus-where-2">Where I did this<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <p class="focus__where" id="focus-where-2" hidden>R Systems and Codewinglet. <a class="link" href="#experience">See experience</a></p>
           </li>
           <li class="focus__item">
             <svg class="focus__icon" viewBox="0 0 48 48" aria-hidden="true"><path class="s" d="M6 42h36"/><path class="s" d="M11 42V28M20 42V16M29 42V22"/><path class="a" d="M38 42V8"/><path class="a" d="m33 13 5-5 5 5"/></svg>
             <h3>Model benchmarking and Pass@K</h3>
             <p>Software engineering benchmark tasks for coding agents and frontier models, Pass@2 and Pass@5 experiments, verifier analysis, and agent trajectory evaluation.</p>
+            <button type="button" class="focus__more" aria-expanded="false" aria-controls="focus-where-3">Where I did this<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <p class="focus__where" id="focus-where-3" hidden>Handshake AI and G2i. <a class="link" href="#experience">See experience</a></p>
           </li>
           <li class="focus__item">
             <svg class="focus__icon" viewBox="0 0 48 48" aria-hidden="true"><rect class="s" x="4" y="18" width="12" height="12" rx="3"/><rect class="a" x="18" y="18" width="12" height="12" rx="3"/><rect class="s" x="32" y="18" width="12" height="12" rx="3"/><path class="s" d="M10 18V9h28v9M10 30v9h28v-9"/></svg>
             <h3>ML engineering and MLOps</h3>
             <p>Model serving with vLLM and NVIDIA NIM on Amazon EKS and AWS SageMaker, Databricks pipelines with PySpark, Delta Tables, and MLflow, and infrastructure as code with Terraform.</p>
+            <button type="button" class="focus__more" aria-expanded="false" aria-controls="focus-where-4">Where I did this<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <p class="focus__where" id="focus-where-4" hidden>R Systems, with cloud infrastructure at Getaligned. <a class="link" href="#experience">See experience</a></p>
           </li>
           <li class="focus__item">
             <svg class="focus__icon" viewBox="0 0 48 48" aria-hidden="true"><path class="a" d="m24 6 18 9-18 9-18-9z"/><path class="s" d="m6 24 18 9 18-9M6 33l18 9 18-9"/></svg>
             <h3>Enterprise AI platforms</h3>
             <p>Production platforms on Python and FastAPI microservices across Azure, AWS, and GCP, with LangSmith and Datadog observability and cost-aware LLM routing.</p>
+            <button type="button" class="focus__more" aria-expanded="false" aria-controls="focus-where-5">Where I did this<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <p class="focus__where" id="focus-where-5" hidden>R Systems, Codewinglet, and Getaligned. <a class="link" href="#experience">See experience</a></p>
           </li>
         </ul>
         <p class="stack"><span class="stack__label">Core stack</span> Python, Java, LangChain, LangGraph, FastAPI, Databricks, AWS, Azure, and GCP, with exposure to PyTorch.</p>
@@ -195,6 +215,10 @@
     <section class="section" id="evaluation">
       <div class="wrap evaluation">
         <h2 class="section__title">How I measure a model</h2>
+        <div class="scene-stop scene-stop--wide" data-scene-stop="2" data-scene-touch>
+          <p class="scene-stop__label"><strong>Pass@5 matrix</strong>Six tasks, five attempts each. Filled cells passed.</p>
+          <button type="button" class="scene-stop__btn" data-scene-pulse>Send a signal</button>
+        </div>
         <div class="evaluation__copy">
           <p class="about__lead">A single passing run tells you little. A model that solves a task once in five tries is not the same as one that solves it every time.</p>
           <p>
@@ -632,6 +656,10 @@
     <!-- ======= Contact ======= -->
     <section class="section contact" id="contact">
       <div class="wrap">
+        <div class="scene-stop" data-scene-stop="4" data-scene-touch>
+          <p class="scene-stop__label"><strong>Embedding space</strong>Every point is a vector. Drag to turn it.</p>
+          <button type="button" class="scene-stop__btn" data-scene-pulse>Send a signal</button>
+        </div>
         <h2 class="contact__title">Have a model or an agent that needs building, or measuring?</h2>
         <p class="contact__text">
           I'm open to roles, collaborations, and good technical conversations about LLM evaluation,
@@ -647,13 +675,44 @@
     </section>
   </main>
 
-  <footer class="footer wrap">
-    <p>Designed and built by Aman Kumar. © <span id="year"></span></p>
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div class="footer__brand">
+        <a href="#home" class="footer__name">Aman Kumar</a>
+        <p>AI/ML Engineer and AI Agent Engineer. I build AI systems, then measure whether they work.</p>
+        <p class="footer__place"><span class="pulse" aria-hidden="true"></span>Noida, India<span class="footer__time" id="footer-time"></span></p>
+      </div>
+      <nav class="footer__col" aria-label="Sections">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="#focus">Focus</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#evaluation">Evaluation</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+        </ul>
+      </nav>
+      <div class="footer__col">
+        <h2>Elsewhere</h2>
+        <ul class="footer__social">
+          <li><a href="https://github.com/Amanastel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.200 1.8 1.200 1 1.800 2.800 1.300 3.500 1 .1-.800.400-1.300.700-1.600-2.700-.300-5.500-1.300-5.500-5.900 0-1.300.500-2.400 1.200-3.200 0-.400-.500-1.600.200-3.200 0 0 1-.300 3.300 1.200a11.500 11.500 0 0 1 6 0C17.300 5 18.300 5.300 18.300 5.300c.700 1.600.200 2.800.100 3.200.800.800 1.200 1.900 1.200 3.200 0 4.600-2.800 5.600-5.500 5.900.400.400.800 1.100.800 2.200v3.300c0 .300.200.700.800.600A12 12 0 0 0 12 .3"/></svg>GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/amanastel/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.600v-5.600c0-1.300 0-3-1.900-3s-2.100 1.400-2.100 2.900v5.700H9.300V9h3.400v1.600h.1c.500-.900 1.600-1.900 3.400-1.900 3.600 0 4.300 2.400 4.300 5.500v6.300zM5.300 7.400a2.100 2.100 0 1 1 0-4.100 2.100 2.100 0 0 1 0 4.100zm1.800 13.100H3.500V9h3.600v11.500zM22.200 0H1.800C.8 0 0 .8 0 1.700v20.500c0 1 .8 1.800 1.800 1.800h20.400c1 0 1.800-.800 1.800-1.800V1.700c0-1-.800-1.700-1.800-1.700z"/></svg>LinkedIn</a></li>
+          <li><a href="mailto:amankumar.ak0012@gmail.com"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.500" width="19" height="15" rx="2.500"/><path d="m21 7-9 6-9-6"/></svg>Email</a></li>
+          <li><a href="assets/pdf/Aman_Kumar_AI_ML_Engineer.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6.500A1.500 1.500 0 0 0 5 4.500v15A1.500 1.500 0 0 0 6.500 21h11a1.500 1.500 0 0 0 1.500-1.500V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Resume (PDF)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer__base">
+      <p>© <span id="year"></span> Aman Kumar. Designed and built by hand with Three.js and GSAP.</p>
+      <a href="#home" class="footer__top" data-magnetic>Back to top<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+    </div>
   </footer>
+
 
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/js/portfolio.js?v=15" defer></script>
+  <script src="assets/js/portfolio.js?v=16" defer></script>
 </body>
 </html>
