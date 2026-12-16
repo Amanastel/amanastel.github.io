@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" href="assets/img/favicon.png" />
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/portfolio.css?v=13" />
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=15" />
   <script>
     // hide animated blocks until the choreography starts; never leave them hidden if scripts fail
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -529,10 +529,10 @@
               <div class="cal">
                 <div class="cal__hours" aria-hidden="true"><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span></div>
                 <div class="cal__track" aria-hidden="true">
-                  <span class="cal__ev" data-ev="a" style="--s:1;--d:1">Meeting A<small>site 1</small></span>
+                  <span class="cal__ev" data-ev="a" style="--s:1;--d:1"><span><i class="lg">Meeting </i>A</span><small>site 1</small></span>
                   <span class="cal__ev cal__ev--travel" data-ev="t">travel</span>
-                  <span class="cal__ev cal__ev--new" data-ev="c">New meeting<small>site 2</small></span>
-                  <span class="cal__ev" data-ev="b" style="--s:5;--d:1">Meeting B<small>site 2</small></span>
+                  <span class="cal__ev cal__ev--new" data-ev="c"><span>New<i class="lg"> meeting</i></span><small>site 2</small></span>
+                  <span class="cal__ev" data-ev="b" style="--s:5;--d:1"><span><i class="lg">Meeting </i>B</span><small>site 2</small></span>
                 </div>
               </div>
               <p class="demo__cap" aria-live="polite">Meeting A ends at 11:00 at site 1. Ask for a new meeting at site 2 straight after it. Times and sites are placeholders.</p>
@@ -574,6 +574,7 @@
             </div>
           </article>
         </div>
+        <p class="projects-note">Each demo is an illustration of how that project works. It does not show client data.</p>
         <div class="projects-bar" aria-hidden="true"><span id="projects-bar"></span></div>
       </div>
     </section>
@@ -653,6 +654,6 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/js/portfolio.js?v=13" defer></script>
+  <script src="assets/js/portfolio.js?v=15" defer></script>
 </body>
 </html>

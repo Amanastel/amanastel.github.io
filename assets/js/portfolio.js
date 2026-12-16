@@ -481,7 +481,7 @@
     return {
       x: ((r.left + r.width / 2) / vw) * 2 - 1,
       y: -(((r.top + r.height / 2) / vh) * 2 - 1),
-      scale: (Math.min(r.width, r.height) / vh) * 0.9, alpha: 1, tilt: 0.1,
+      scale: (Math.min(r.width, r.height) / vh) * 1.04, alpha: 1, tilt: 0.1,
     };
   }
   function measureAnchors() {
